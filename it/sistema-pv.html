@@ -20,24 +20,26 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1E5070">
 
   <link rel="icon" type="image/x-icon" href="../img/icona_MAC.ico">
-  <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/style.css?v=9e153583">
-  <link rel="stylesheet" href="../css/animations.css?v=cf64b793">
-  <link rel="stylesheet" href="../css/pages.css?v=905c8da4">
+  <link rel="stylesheet" href="../css/fonts.css?v=221d1568">
+  <link rel="stylesheet" href="../css/style.css?v=1a5cdc58">
+  <link rel="stylesheet" href="../css/animations.css?v=e0ded674">
+  <link rel="stylesheet" href="../css/pages.css?v=b9345cdb">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),900)</script>
   <!-- Avacy Cookie Consent -->
   <script id='oil-configuration' type='application/configuration' data-remote-config='https://mac.avacy-cdn.com/config/mac/65ab896f-76fb-4433-afff-9be727943f87/banner.json'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oilstub.min.js'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oil.min.js'></script>
 </head>
-<body>
+<body class="page-pv site-v2">
 
-<a class="skip-link" href="#main">Vai al contenuto</a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<header>
+<header class="nav">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
   <nav class="navbar" aria-label="Navigazione principale">
-    <div class="navbar__inner">
+    <div class="navbar__inner wrap">
       <a href="index.html" class="navbar__logo" aria-label="Medical Affairs Consulting — Home">
         <img src="../img/mac-logo.png" alt="MAC — Medical Affairs Consulting" width="180" height="44">
       </a>
@@ -75,178 +77,166 @@
 </header>
 
 <main id="main">
-  <section class="page-header">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Il sistema PV</span>
-      <h1 class="reveal reveal-delay-1">Un sistema di farmacovigilanza completo, gestito per voi</h1>
-      <p class="reveal reveal-delay-2">Per tre titolari AIC siamo l'intero sistema di farmacovigilanza. La responsabilità legale resta del titolare AIC, come prevede la normativa. Chi fa cosa è scritto nel contratto e nel PSMF. <span class="draft"><span class="draft__tag">Bozza</span> da confermare: numero di titolari AIC con sistema completo: non compare nella company presentation</span></p>
+  <!-- HERO: the promise, who carries what, one action -->
+  <section class="hm-hero sub-hero" aria-labelledby="hero-title" data-enter>
+    <div class="wrap hm-wrap sub-hero__inner">
+      <div class="hero-text">
+      <p class="hm-kicker">Il sistema PV</p>
+      <h1 class="hm-h1" id="hero-title">Un sistema di farmacovigilanza completo, <span class="text-primary">gestito per voi</span></h1>
+      <div class="hm-hero__row">
+        <p class="hm-lead">Per tre titolari AIC siamo l'intero sistema di farmacovigilanza.</p>
+        <p class="hm-proof">La responsabilità legale resta del titolare AIC, come prevede la normativa. Chi fa cosa è scritto nel contratto e nel PSMF.</p>
+      </div>
+      <div class="hm-actions">
+        <a href="contatti.html" class="btn btn--primary btn--lg">Pianifichiamo la transizione <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        <a href="#oblig" class="btn btn--outline btn--lg">Cosa copriamo</a>
+      </div>
+      </div>
+      <nav class="sub-hero__toc" aria-label="In questa pagina">
+        <a href="#oblig"><span>01</span>I vostri obblighi</a>
+        <a href="#governance"><span>02</span>Chi fa cosa</a>
+        <a href="#transition"><span>03</span>Il trasferimento</a>
+        <a href="#regulation-2025-1466"><span>04</span>Reg. (UE) 2025/1466</a>
+      </nav>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="oblig-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Copertura</span>
-      <h2 class="reveal reveal-delay-1" id="oblig-title">I vostri obblighi, e come li copriamo</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      <table class="oblig">
+  <!-- COVERAGE: nine obligations, each on the split line -->
+  <section class="hm-section hm-section--white" id="oblig" aria-labelledby="oblig-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="oblig-title">I vostri obblighi, e come li copriamo</h2>
+      <table class="pv-oblig" role="table">
         <thead>
-          <tr>
-            <th scope="col"><span class="sr-only">#</span></th>
-            <th scope="col">Cosa deve avere il titolare AIC</th>
-            <th scope="col">Come lo copriamo</th>
+          <tr role="row">
+            <th role="columnheader" scope="col"><span class="sr-only">#</span></th>
+            <th role="columnheader" scope="col">Cosa deve avere il titolare AIC</th>
+            <th role="columnheader" scope="col">Come lo copriamo</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="reveal">
-            <td class="oblig__num">01</td>
-            <th scope="row">Una persona qualificata che risiede e opera in UE/SEE.</th>
-            <td>Mettiamo a disposizione EU-QPPV e deputy, per titolari AIC in Italia, Germania e Svizzera, e il referente locale di farmacovigilanza per l'Italia.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">01</td>
+            <th role="rowheader" scope="row">Una persona qualificata che risiede e opera in UE/SEE.</th>
+            <td role="cell">Mettiamo a disposizione EU-QPPV e deputy, per titolari AIC in Italia, Germania e Svizzera, e il referente locale di farmacovigilanza per l'Italia.</td>
           </tr>
-          <tr class="reveal">
-            <td class="oblig__num">02</td>
-            <th scope="row">Un PSMF che descrive il sistema com'è.</th>
-            <td>Lo redigiamo, lo teniamo aggiornato e vi registriamo le deviazioni.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">02</td>
+            <th role="rowheader" scope="row">Un PSMF che descrive il sistema com'è.</th>
+            <td role="cell">Lo redigiamo, lo teniamo aggiornato e vi registriamo le deviazioni.</td>
           </tr>
-          <tr class="reveal">
-            <td class="oblig__num">03</td>
-            <th scope="row">Casi gravi trasmessi entro 15 giorni, non gravi entro 90.</th>
-            <td>Ricezione, verifica di validità, ricerca dei duplicati, codifica MedDRA, valutazione medica, follow-up e trasmissione E2B(R3) a EudraVigilance.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">03</td>
+            <th role="rowheader" scope="row">Casi gravi trasmessi entro 15 giorni, non gravi entro 90.</th>
+            <td role="cell">Ricezione, verifica di validità, ricerca dei duplicati, codifica MedDRA, valutazione medica, follow-up e trasmissione E2B(R3) a EudraVigilance.</td>
           </tr>
-          <tr class="reveal">
-            <td class="oblig__num">04</td>
-            <th scope="row">Letteratura medica monitorata ogni settimana.</th>
-            <td>Ricerche settimanali su PubMed ed Embase e screening dei risultati del servizio MLM di EMA.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">04</td>
+            <th role="rowheader" scope="row">Letteratura medica monitorata ogni settimana.</th>
+            <td role="cell">Ricerche settimanali su PubMed ed Embase e screening dei risultati del servizio MLM di EMA.</td>
           </tr>
-          <tr class="reveal">
-            <td class="oblig__num">05</td>
-            <th scope="row">PSUR e piani di gestione del rischio.</th>
-            <td>Oltre 50 report aggregati l'anno per autorità UE ed extra-UE; PSUR in formato PBRER.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">05</td>
+            <th role="rowheader" scope="row">PSUR e piani di gestione del rischio.</th>
+            <td role="cell">Oltre 50 report aggregati l'anno per autorità UE ed extra-UE; PSUR in formato PBRER.</td>
           </tr>
-          <tr class="reveal">
-            <td class="oblig__num">06</td>
-            <th scope="row">Segnali rilevati, validati e documentati.</th>
-            <td>Oltre 100 sessioni di signal detection l'anno su EVDAS, con revisione medica.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">06</td>
+            <th role="rowheader" scope="row">Segnali rilevati, validati e documentati.</th>
+            <td role="cell">Oltre 100 sessioni di signal detection l'anno su EVDAS, con revisione medica.</td>
           </tr>
-          <tr class="reveal">
-            <td class="oblig__num">07</td>
-            <th scope="row">Dati di prodotto aggiornati.</th>
-            <td>Dati art. 57 in XEVMPD e transizione al Product Management Service (PMS) di EMA.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">07</td>
+            <th role="rowheader" scope="row">Dati di prodotto aggiornati.</th>
+            <td role="cell">Dati art. 57 in XEVMPD e transizione al Product Management Service (PMS) di EMA.</td>
           </tr>
-          <tr class="reveal">
-            <td class="oblig__num">08</td>
-            <th scope="row">Variazioni di sicurezza e richieste delle autorità.</th>
-            <td>Aggiornamenti di RCP e foglio illustrativo, risposte alle richieste di EMA e AIFA.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">08</td>
+            <th role="rowheader" scope="row">Variazioni di sicurezza e richieste delle autorità.</th>
+            <td role="cell">Aggiornamenti di RCP e foglio illustrativo, risposte alle richieste di EMA e AIFA.</td>
           </tr>
-          <tr class="reveal">
-            <td class="oblig__num">09</td>
-            <th scope="row">Un sistema qualità sottoposto ad audit.</th>
-            <td>Procedure documentate, indicatori di compliance e audit basati sul rischio, estesi ai nostri fornitori.</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">09</td>
+            <th role="rowheader" scope="row">Un sistema qualità sottoposto ad audit.</th>
+            <td role="cell">Procedure documentate, indicatori di compliance e audit basati sul rischio, estesi ai nostri fornitori.</td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section class="section section--bg" aria-labelledby="who-title">
-    <div class="container">
-      <div class="split">
+  <!-- GOVERNANCE, with inspections as the second row: the one brand band -->
+  <section class="hm-section hm-section--band" id="governance" aria-labelledby="who-title">
+    <div class="wrap hm-wrap">
+      <div class="hm-split">
+        <h2 class="hm-h2" id="who-title">Chi fa cosa</h2>
         <div>
-          <span class="section-label section-label--primary reveal">Governance</span>
-          <h2 class="reveal reveal-delay-1" id="who-title">Chi fa cosa</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
+          <p class="hm-lead">A voi restano le decisioni che spettano al titolare AIC. Noi gestiamo le attività operative e ne rendiamo conto.</p>
+          <p class="pv-follow">Il contratto e l'accordo di scambio dei dati di sicurezza (SDEA) definiscono ruoli, flussi di dati, tempi e il vostro diritto di sottoporci ad audit. Ricevete gli indicatori di compliance con la frequenza concordata e sapete sempre chi sono i vostri referenti.</p>
         </div>
-        <div class="reveal reveal-delay-2">
-          <p class="lead">A voi restano le decisioni che spettano al titolare AIC. Noi gestiamo le attività operative e ne rendiamo conto.</p>
-          <p>Il contratto e l'accordo di scambio dei dati di sicurezza (SDEA) definiscono ruoli, flussi di dati, tempi e il vostro diritto di sottoporci ad audit. Ricevete gli indicatori di compliance con la frequenza concordata e sapete sempre chi sono i vostri referenti.</p>
-        </div>
+      </div>
+      <div class="hm-split pv-insp" id="inspection">
+        <h3 class="hm-h3" id="insp-title">Quando arriva l'ispettore</h3>
+        <p class="hm-lead">Prepariamo il PSMF e le evidenze a supporto, partecipiamo all'ispezione al vostro fianco e gestiamo le azioni correttive successive.</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="transition" aria-labelledby="transition-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Transizione</span>
-      <h2 class="reveal reveal-delay-1" id="transition-title">Trasferire il vostro sistema a MAC</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      <div class="how-steps">
-        <div class="how-step reveal reveal-delay-0">
-          <div class="how-step__num">1</div>
-          <h3 class="how-step__title">Gap assessment e piano</h3>
-          <p class="how-step__desc">Esaminiamo il sistema attuale e concordiamo un piano di transizione documentato, con le date.</p>
-        </div>
-        <div class="how-step reveal reveal-delay-1">
-          <div class="how-step__num">2</div>
-          <h3 class="how-step__title">Accordi, QPPV e PSMF</h3>
-          <p class="how-step__desc">Firma di contratto e SDEA, notifica del cambio di QPPV, redazione o trasferimento del PSMF.</p>
-        </div>
-        <div class="how-step reveal reveal-delay-2">
-          <div class="how-step__num">3</div>
-          <h3 class="how-step__title">Migrazione dei dati</h3>
-          <p class="how-step__desc">Casi e dati di prodotto passano nel database validato, e la migrazione viene verificata.</p>
-        </div>
-        <div class="how-step reveal reveal-delay-3">
-          <div class="how-step__num">4</div>
-          <h3 class="how-step__title">Avvio e affiancamento</h3>
-          <p class="how-step__desc">Prendiamo in carico le attività e rivediamo con voi le prime settimane.</p>
-        </div></div>
-      <p class="section-note reveal">Una transizione tipica richiede <span class="draft"><span class="draft__tag">Bozza</span> da confermare: durata tipica reale di una transizione</span>.</p>
+  <!-- TRANSITION: four numbered steps -->
+  <section class="hm-section" id="transition" aria-labelledby="transition-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="transition-title">Trasferire il vostro sistema a MAC</h2>
+      <ol class="hm-steps pv-steps">
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">01</span>
+          <h3>Gap assessment e piano</h3>
+          <p>Esaminiamo il sistema attuale e concordiamo un piano di transizione documentato, con le date.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">02</span>
+          <h3>Accordi, QPPV e PSMF</h3>
+          <p>Firma di contratto e SDEA, notifica del cambio di QPPV, redazione o trasferimento del PSMF.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">03</span>
+          <h3>Migrazione dei dati</h3>
+          <p>Casi e dati di prodotto passano nel database validato, e la migrazione viene verificata.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">04</span>
+          <h3>Avvio e affiancamento</h3>
+          <p>Prendiamo in carico le attività e rivediamo con voi le prime settimane.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="section section--bg" id="regulation-2025-1466" aria-labelledby="reg-title">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="section-label section-label--primary reveal">Normativa</span>
-          <h2 class="reveal reveal-delay-1" id="reg-title">Cosa chiede il Reg. (UE) 2025/1466 a chi esternalizza la farmacovigilanza</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
-        </div>
-        <div class="reveal reveal-delay-2">
-          <p>Dal 12 febbraio 2026:</p>
-          <ul class="tick-list">
-            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>I contratti di subappalto devono definire ruoli, scambio dei dati e diritti di audit.</span></li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Il fornitore non può affidare attività a terzi senza consenso scritto.</span></li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Le deviazioni maggiori e critiche vanno nel PSMF.</span></li>
-            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Gli audit basati sul rischio coprono ogni attività di farmacovigilanza, fornitori inclusi.</span></li>
-          </ul>
-          <p>I nostri contratti e le nostre procedure sono costruiti su questi requisiti <span class="draft"><span class="draft__tag">Bozza</span> da confermare: adeguamento effettivo di contratti e procedure al Reg. (UE) 2025/1466; testo del regolamento da rileggere sulla fonte ufficiale</span>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="inspection" aria-labelledby="insp-title">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="section-label section-label--primary reveal">Ispezioni</span>
-          <h2 class="reveal reveal-delay-1" id="insp-title">Quando arriva l'ispettore</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
-        </div>
-        <div class="reveal reveal-delay-2">
-          <p class="lead">Prepariamo il PSMF e le evidenze a supporto, partecipiamo all'ispezione al vostro fianco e gestiamo le azioni correttive successive <span class="draft"><span class="draft__tag">Bozza</span> da confermare: perimetro del supporto in ispezione</span>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-banner" aria-labelledby="cta-title">
-    <div class="container">
-      <div class="cta-banner__inner">
-        
-        <h2 class="reveal reveal-delay-1" id="cta-title">State valutando di esternalizzare, o di cambiare fornitore?</h2>
-        
-        <div class="cta-banner__actions reveal reveal-delay-3">
-          <a href="contatti.html" class="btn btn--white btn--lg">Pianifichiamo la transizione <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-        </div>
+  <!-- REGULATION (EU) 2025/1466 -->
+  <section class="hm-section hm-section--white" id="regulation-2025-1466" aria-labelledby="reg-title">
+    <div class="wrap hm-wrap hm-split">
+      <h2 class="hm-h2" id="reg-title">Cosa chiede il Reg. (UE) 2025/1466 a chi esternalizza la farmacovigilanza</h2>
+      <div>
+        <p class="hm-label">Dal 12 febbraio 2026:</p>
+        <ul class="hm-rows pv-reg">
+            <li>I contratti di subappalto devono definire ruoli, scambio dei dati e diritti di audit.</li>
+            <li>Il fornitore non può affidare attività a terzi senza consenso scritto.</li>
+            <li>Le deviazioni maggiori e critiche vanno nel PSMF.</li>
+            <li>Gli audit basati sul rischio coprono ogni attività di farmacovigilanza, fornitori inclusi.</li>
+        </ul>
+        <p class="pv-follow">I nostri contratti e le nostre procedure sono costruiti su questi requisiti.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer" aria-labelledby="footer-heading">
+<footer class="footer closing" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="container">
+  <div class="container wrap">
+    <div class="footer__close">
+      <h2 class="hm-h2" id="cta-title">State valutando di esternalizzare, o di cambiare fornitore?</h2>
+      <p>Rispondiamo entro un giorno lavorativo.</p>
+      <a href="contatti.html" class="btn btn--primary btn--lg">Pianifichiamo la transizione <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+    </div>
+    <div class="footer__main">
     <div class="footer__top">
       <div class="footer__brand">
         <a href="index.html" aria-label="Medical Affairs Consulting — Home">
@@ -290,7 +280,7 @@
       </div>
     </div>
 
-    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA) · P.IVA 04027560129 · REA VA-<span class="draft"><span class="draft__tag">Bozza</span> da confermare: numero REA</span> · Cap. soc. €<span class="draft"><span class="draft__tag">Bozza</span> da confermare: capitale sociale versato</span> i.v.</p>
+    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA) · P.IVA 04027560129</p>
 
     <div class="footer__bottom">
       <p>© 2026 Medical Affairs Consulting S.r.l.</p>
@@ -299,13 +289,13 @@
         <a href="privacy-clienti-fornitori.html">Privacy clienti e fornitori</a>
         <a href="privacy-candidati.html">Privacy candidati</a>
         <a href="cookie.html">Cookie</a>
-        <a href="#" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Preferenze cookie</a>
+        <a href="#" role="button" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Preferenze cookie</a>
       </nav>
+    </div>
     </div>
   </div>
 </footer>
 
-<div class="draft-ribbon" role="note"><strong>Bozza di lavoro</strong> · 4 punti da confermare in questa pagina</div>
-<script src="../js/main.js?v=ddc5c898"></script>
+<script src="../js/main.js?v=d08d8ef8"></script>
 </body>
 </html>

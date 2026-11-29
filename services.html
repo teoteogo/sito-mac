@@ -20,24 +20,25 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1E5070">
 
   <link rel="icon" type="image/x-icon" href="img/icona_MAC.ico">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css?v=9e153583">
-  <link rel="stylesheet" href="css/animations.css?v=cf64b793">
-  <link rel="stylesheet" href="css/pages.css?v=905c8da4">
+  <link rel="stylesheet" href="css/fonts.css?v=221d1568">
+  <link rel="stylesheet" href="css/style.css?v=1a5cdc58">
+  <link rel="stylesheet" href="css/animations.css?v=e0ded674">
+  <link rel="stylesheet" href="css/pages.css?v=b9345cdb">
   <!-- Avacy Cookie Consent -->
   <script id='oil-configuration' type='application/configuration' data-remote-config='https://mac.avacy-cdn.com/config/mac/65ab896f-76fb-4433-afff-9be727943f87/banner.json'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oilstub.min.js'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oil.min.js'></script>
 </head>
-<body>
+<body class="page-services site-v2">
 
-<a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<header>
+<header class="nav">
+  <a class="skip-link" href="#main">Skip to content</a>
   <nav class="navbar" aria-label="Main navigation">
-    <div class="navbar__inner">
+    <div class="navbar__inner wrap">
       <a href="index.html" class="navbar__logo" aria-label="Medical Affairs Consulting — Home">
         <img src="img/mac-logo.png" alt="MAC — Medical Affairs Consulting" width="180" height="44">
       </a>
@@ -75,176 +76,155 @@
 </header>
 
 <main id="main">
-  <section class="page-header">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Services</span>
-      <h1 class="reveal reveal-delay-1">Take the whole system, or one module</h1>
-      <p class="reveal reveal-delay-2">Each pharmacovigilance module below can be contracted on its own and connects to your existing system. Medical Affairs services are available alongside or separately.</p>
+  <section class="sub-hero" aria-labelledby="page-title">
+    <div class="wrap hm-wrap sub-hero__inner">
+      <p class="sub-hero__kicker">Services</p>
+      <h1 id="page-title">Take the whole system, or one module</h1>
+      <p class="sub-hero__lead">Each pharmacovigilance module below can be contracted on its own and connects to your existing system. Medical Affairs services are available alongside or separately.</p>
+      <nav class="sub-hero__toc" style="--toc-n:3" aria-label="On this page">
+        <a href="#pv-modules"><span>01</span>Pharmacovigilance modules</a>
+        <a href="#medical-affairs"><span>02</span>Medical Affairs</a>
+        <a href="#start"><span>03</span>How we start</a>
+      </nav>
     </div>
   </section>
 
-  <nav class="anchor-nav" aria-label="On this page">
-    <div class="container">
-      <a href="#pv-modules">Pharmacovigilance modules</a>
-      <a href="#medical-affairs">Medical Affairs</a>
-      <a href="#start">How we start</a>
-    </div>
-  </nav>
+  <!-- MODULES: the full system first, then ten numbered modules -->
+  <section class="hm-section hm-section--white" id="pv-modules" aria-labelledby="pv-modules-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="pv-modules-title">Pharmacovigilance modules</h2>
 
-  <section class="section" id="pv-modules" aria-labelledby="pv-modules-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Pharmacovigilance</span>
-      <h2 class="reveal reveal-delay-1" id="pv-modules-title">Pharmacovigilance modules</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-
-      <a class="full-system reveal" href="pv-system.html">
+      <div class="hm-feature">
+        <h3 class="hm-h3">The full system</h3>
         <div>
-          <strong>The full system</strong>
-          <span>All the modules below as one pharmacovigilance system, as we run it today for three marketing authorisation holders (MAHs).</span>
+          <p>All the modules below as one pharmacovigilance system, as we run it today for three marketing authorisation holders (MAHs).</p>
+          <a href="pv-system.html" class="hm-link">The PV System <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
         </div>
-        <span class="full-system__link">The PV System <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-      </a>
-
-      <div class="module-grid">
-        <article class="module reveal">
-          <span class="module__num">01</span>
-          <h3 class="module__title">EU-QPPV and PSMF</h3>
-          <p class="module__text">Qualified person responsible for pharmacovigilance (EU-QPPV) and deputy; writing and maintenance of the pharmacovigilance system master file (PSMF).</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">02</span>
-          <h3 class="module__title">Case management</h3>
-          <p class="module__text">Individual case safety reports (ICSRs) from intake to EudraVigilance submission, in SafetyDrugs® or ARISg™, E2B(R3). Submission to EMA and MHRA.</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">03</span>
-          <h3 class="module__title">Medical assessment</h3>
-          <p class="module__text">Seriousness, causality and expectedness assessed by a drug safety physician.</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">04</span>
-          <h3 class="module__title">Literature monitoring</h3>
-          <p class="module__text">Weekly searches in PubMed and Embase, MLM screening, case identification.</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">05</span>
-          <h3 class="module__title">Aggregate reports</h3>
-          <p class="module__text">PSURs in PBRER format, risk management plans, addenda to clinical overviews.</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">06</span>
-          <h3 class="module__title">Signal management</h3>
-          <p class="module__text">Detection in EVDAS, validation, assessment and documentation.</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">07</span>
-          <h3 class="module__title">Clinical trial safety</h3>
-          <p class="module__text">For sponsors: management of suspected unexpected serious adverse reactions (SUSARs) and submission within 7 or 15 days.</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">08</span>
-          <h3 class="module__title">Product data</h3>
-          <p class="module__text">XEVMPD maintenance and transition to PMS.</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">09</span>
-          <h3 class="module__title">Safety variations and authority requests</h3>
-          <p class="module__text">SmPC and package leaflet updates; replies to EMA and AIFA.</p>
-        </article>
-        <article class="module reveal">
-          <span class="module__num">10</span>
-          <h3 class="module__title">Audits and gap assessments</h3>
-          <p class="module__text">Audits of your pharmacovigilance system and of your vendors; alignment of subcontracts with Regulation (EU) 2025/1466.</p>
-        </article>
       </div>
+
+      <ol class="hm-cols" style="--cols:2">
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">01</span>
+          <h3>EU-QPPV and PSMF</h3>
+          <p>Qualified person responsible for pharmacovigilance (EU-QPPV) and deputy; writing and maintenance of the pharmacovigilance system master file (PSMF).</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">02</span>
+          <h3>Case management</h3>
+          <p>Individual case safety reports (ICSRs) from intake to EudraVigilance submission, in SafetyDrugs® or ARISg™, E2B(R3). Submission to EMA and MHRA.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">03</span>
+          <h3>Medical assessment</h3>
+          <p>Seriousness, causality and expectedness assessed by a drug safety physician.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">04</span>
+          <h3>Literature monitoring</h3>
+          <p>Weekly searches in PubMed and Embase, MLM screening, case identification.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">05</span>
+          <h3>Aggregate reports</h3>
+          <p>PSURs in PBRER format, risk management plans, addenda to clinical overviews.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">06</span>
+          <h3>Signal management</h3>
+          <p>Detection in EVDAS, validation, assessment and documentation.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">07</span>
+          <h3>Clinical trial safety</h3>
+          <p>For sponsors: management of suspected unexpected serious adverse reactions (SUSARs) and submission within 7 or 15 days.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">08</span>
+          <h3>Product data</h3>
+          <p>XEVMPD maintenance and transition to PMS.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">09</span>
+          <h3>Safety variations and authority requests</h3>
+          <p>SmPC and package leaflet updates; replies to EMA and AIFA.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">10</span>
+          <h3>Audits and gap assessments</h3>
+          <p>Audits of your pharmacovigilance system and of your vendors; alignment of subcontracts with Regulation (EU) 2025/1466.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="section section--primary" id="medical-affairs" aria-labelledby="ma-title">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="section-label section-label--primary reveal">Medical Affairs</span>
-          <h2 class="reveal reveal-delay-1" id="ma-title">Medical Affairs: scientific support that stands apart from promotion</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
-        </div>
-        <p class="lead lead--on-dark reveal reveal-delay-2">Italian law requires every marketing authorisation holder to run a scientific service that is independent of marketing. We run it with you, or for you, and keep every answer traceable.</p>
+  <!-- MEDICAL AFFAIRS: the page's one dark band -->
+  <section class="hm-section hm-section--band" id="medical-affairs" aria-labelledby="ma-title">
+    <div class="wrap hm-wrap">
+      <div class="hm-split">
+        <h2 class="hm-h2" id="ma-title">Medical Affairs: scientific support that stands apart from promotion</h2>
+        <p class="hm-lead">Italian law requires every marketing authorisation holder to run a scientific service that is independent of marketing. We run it with you, or for you, and keep every answer traceable.</p>
       </div>
-      <div class="module-grid module-grid--2">
-        <article class="module module--light reveal">
-          <h3 class="module__title">Scientific service</h3>
-          <p class="module__text">Support to the person responsible for the scientific service under Article 126 of Legislative Decree 219/2006.</p>
-        </article>
-        <article class="module module--light reveal">
-          <h3 class="module__title">Medical information</h3>
-          <p class="module__text">Documented, referenced answers to enquiries from healthcare professionals and patients. Any adverse reaction mentioned in an enquiry goes straight to pharmacovigilance.</p>
-        </article>
-        <article class="module module--light reveal">
-          <h3 class="module__title">Review of promotional materials</h3>
-          <p class="module__text">Scientific review and regulatory conformity of materials for healthcare professionals (Articles 113–120 of Legislative Decree 219/2006).</p>
-        </article>
-        <article class="module module--light reveal">
-          <h3 class="module__title">Training</h3>
-          <p class="module__text">For medical and field teams: product, guidelines, and how to recognise and report an adverse reaction.</p>
-        </article>
-        <article class="module module--light module--draft reveal">
-          <h3 class="module__title">Scientific exchange with experts</h3>
-          <p class="module__text"><span class="draft"><span class="draft__tag">Bozza</span> da confermare: servizio attivo? In caso contrario il riquadro va tolto</span></p>
-        </article>
-        <article class="module module--light module--draft reveal">
-          <h3 class="module__title">Clinical research support</h3>
-          <p class="module__text"><span class="draft"><span class="draft__tag">Bozza</span> da confermare: servizio attivo? (supporto alla ricerca clinica)</span></p>
-        </article>
-      </div>
+      <ul class="hm-cols" style="--cols:4">
+        <li>
+          <h3>Scientific service</h3>
+          <p>Support to the person responsible for the scientific service under Article 126 of Legislative Decree 219/2006.</p>
+        </li>
+        <li>
+          <h3>Medical information</h3>
+          <p>Documented, referenced answers to enquiries from healthcare professionals and patients. Any adverse reaction mentioned in an enquiry goes straight to pharmacovigilance.</p>
+        </li>
+        <li>
+          <h3>Review of promotional materials</h3>
+          <p>Scientific review and regulatory conformity of materials for healthcare professionals (Articles 113–120 of Legislative Decree 219/2006).</p>
+        </li>
+        <li>
+          <h3>Training</h3>
+          <p>For medical and field teams: product, guidelines, and how to recognise and report an adverse reaction.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" id="start" aria-labelledby="start-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Working together</span>
-      <h2 class="reveal reveal-delay-1" id="start-title">How we start</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      <div class="how-steps">
-        <div class="how-step reveal reveal-delay-0">
-          <div class="how-step__num">1</div>
-          <h3 class="how-step__title">Scope</h3>
-          <p class="how-step__desc">Products, countries, volumes, deadlines.</p>
-        </div>
-        <div class="how-step reveal reveal-delay-1">
-          <div class="how-step__num">2</div>
-          <h3 class="how-step__title">Proposal</h3>
-          <p class="how-step__desc">Modules, responsibilities, indicators.</p>
-        </div>
-        <div class="how-step reveal reveal-delay-2">
-          <div class="how-step__num">3</div>
-          <h3 class="how-step__title">Agreements</h3>
-          <p class="how-step__desc">Contract, SDEA, data protection terms.</p>
-        </div>
-        <div class="how-step reveal reveal-delay-3">
-          <div class="how-step__num">4</div>
-          <h3 class="how-step__title">Start</h3>
-          <p class="how-step__desc">A documented plan with agreed dates.</p>
-        </div></div>
+  <!-- HOW WE START: four numbered steps -->
+  <section class="hm-section hm-section--fit" id="start" aria-labelledby="start-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="start-title">How we start</h2>
+      <ol class="hm-steps pv-steps">
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">01</span>
+          <h3>Scope</h3>
+          <p>Products, countries, volumes, deadlines.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">02</span>
+          <h3>Proposal</h3>
+          <p>Modules, responsibilities, indicators.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">03</span>
+          <h3>Agreements</h3>
+          <p>Contract, SDEA, data protection terms.</p>
+        </li>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">04</span>
+          <h3>Start</h3>
+          <p>A documented plan with agreed dates.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="cta-banner" aria-labelledby="cta-title">
-    <div class="container">
-      <div class="cta-banner__inner">
-        
-        <h2 class="reveal reveal-delay-1" id="cta-title">Not sure which modules you need?</h2>
-        <p class="reveal reveal-delay-2">Tell us what you have in place today.</p>
-        <div class="cta-banner__actions reveal reveal-delay-3">
-          <a href="contact.html" class="btn btn--white btn--lg">Ask about a module <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer class="footer" aria-labelledby="footer-heading">
+<footer class="footer closing" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="container">
+  <div class="container wrap">
+    <div class="footer__close">
+      <h2 class="hm-h2" id="cta-title">Not sure which modules you need?</h2>
+      <p>Tell us what you have in place today.</p>
+      <a href="contact.html" class="btn btn--primary btn--lg">Ask about a module <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+    </div>
+    <div class="footer__main">
     <div class="footer__top">
       <div class="footer__brand">
         <a href="index.html" aria-label="Medical Affairs Consulting — Home">
@@ -288,7 +268,7 @@
       </div>
     </div>
 
-    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA), Italy · VAT IT04027560129 · REA VA-<span class="draft"><span class="draft__tag">Bozza</span> da confermare: numero REA</span> · Share capital €<span class="draft"><span class="draft__tag">Bozza</span> da confermare: capitale sociale versato</span> fully paid up</p>
+    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA), Italy · VAT IT04027560129</p>
 
     <div class="footer__bottom">
       <p>© 2026 Medical Affairs Consulting S.r.l.</p>
@@ -297,13 +277,13 @@
         <a href="privacy-clients-suppliers.html">Privacy for clients and suppliers</a>
         <a href="privacy-candidates.html">Privacy for candidates</a>
         <a href="cookie.html">Cookies</a>
-        <a href="#" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Cookie preferences</a>
+        <a href="#" role="button" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Cookie preferences</a>
       </nav>
+    </div>
     </div>
   </div>
 </footer>
 
-<div class="draft-ribbon" role="note"><strong>Bozza di lavoro</strong> · 2 punti da confermare in questa pagina</div>
-<script src="js/main.js?v=ddc5c898"></script>
+<script src="js/main.js?v=d08d8ef8"></script>
 </body>
 </html>

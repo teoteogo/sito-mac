@@ -20,24 +20,25 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1E5070">
 
   <link rel="icon" type="image/x-icon" href="img/icona_MAC.ico">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css?v=9e153583">
-  <link rel="stylesheet" href="css/animations.css?v=cf64b793">
-  <link rel="stylesheet" href="css/pages.css?v=905c8da4">
+  <link rel="stylesheet" href="css/fonts.css?v=221d1568">
+  <link rel="stylesheet" href="css/style.css?v=1a5cdc58">
+  <link rel="stylesheet" href="css/animations.css?v=e0ded674">
+  <link rel="stylesheet" href="css/pages.css?v=b9345cdb">
   <!-- Avacy Cookie Consent -->
   <script id='oil-configuration' type='application/configuration' data-remote-config='https://mac.avacy-cdn.com/config/mac/65ab896f-76fb-4433-afff-9be727943f87/banner.json'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oilstub.min.js'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oil.min.js'></script>
 </head>
-<body>
+<body class="page-about site-v2">
 
-<a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<header>
+<header class="nav">
+  <a class="skip-link" href="#main">Skip to content</a>
   <nav class="navbar" aria-label="Main navigation">
-    <div class="navbar__inner">
+    <div class="navbar__inner wrap">
       <a href="index.html" class="navbar__logo" aria-label="Medical Affairs Consulting — Home">
         <img src="img/mac-logo.png" alt="MAC — Medical Affairs Consulting" width="180" height="44">
       </a>
@@ -75,112 +76,74 @@
 </header>
 
 <main id="main">
-  <section class="page-header">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">About</span>
-      <h1 class="reveal reveal-delay-1">A medical and scientific team, in pharmacovigilance since 2001</h1>
-      <p class="reveal reveal-delay-2">Twenty-seven specialists in Saronno, near Milan, working for marketing authorisation holders in Italy, Germany and Spain.</p>
+  <section class="sub-hero" aria-labelledby="page-title">
+    <div class="wrap hm-wrap sub-hero__inner">
+      <p class="sub-hero__kicker">About</p>
+      <h1 id="page-title">A medical and scientific team, in pharmacovigilance since 2001</h1>
+      <p class="sub-hero__lead">Twenty-seven specialists in Saronno, near Milan, working for marketing authorisation holders in Italy, Germany and Spain.</p>
+      <nav class="sub-hero__toc" style="--toc-n:2" aria-label="On this page">
+        <a href="#history"><span>01</span>Where we come from</a>
+        <a href="#team"><span>02</span>The team</a>
+      </nav>
     </div>
   </section>
 
-  <section class="section" id="history" aria-labelledby="history-title">
-    <div class="container">
-      <div class="split split--top">
+  <!-- HISTORY: the date on the left line, the story on the split line -->
+  <section class="hm-section hm-section--white hm-section--fit" id="history" aria-labelledby="history-title">
+    <div class="wrap hm-wrap hm-split">
+      <div>
+        <p class="hm-kicker">2001–2026 · 25 years in pharmacovigilance</p>
+        <h2 class="hm-h2" id="history-title" style="margin-top:var(--space-3)">Where we come from</h2>
+      </div>
+      <div>
+        <p class="hm-lead">MAC was founded in 2001 by Dr Stefano Franchini, a physician specialised in sports medicine, formerly a medical executive at IRCCS Don Gnocchi and Drug Safety Unit Manager at Zambon Group.</p>
+        <p class="hm-intro">The idea was simple: give pharmaceutical companies an outsourcing partner with the same scientific discipline they expect of themselves. The company has grown steadily since then, and our key clients have been with us for more than ten years.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM: who does what on the split line, four figures at the foot -->
+  <section class="hm-section" id="team" aria-labelledby="team-title">
+    <div class="wrap hm-wrap">
+      <div class="hm-split">
         <div>
-          <span class="section-label section-label--primary reveal">2001–2026 · 25 years in pharmacovigilance</span>
-          <h2 class="reveal reveal-delay-1" id="history-title">Where we come from</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
+          <h2 class="hm-h2" id="team-title">The team</h2>
+          <p class="hm-lead hm-intro">Physicians, pharmacists, biologists, quality managers and IT specialists work on the same cases from different angles.</p>
         </div>
-        <div class="reveal reveal-delay-2">
-          <p>MAC was founded in 2001 by Dr Stefano Franchini, a physician specialised in sports medicine, formerly a medical executive at IRCCS Don Gnocchi and Drug Safety Unit Manager at Zambon Group.</p>
-          <p>The idea was simple: give pharmaceutical companies an outsourcing partner with the same scientific discipline they expect of themselves. The company has grown steadily since then, and our key clients have been with us for more than ten years.</p>
-        </div>
+        <ul class="hm-rows ">
+        <li>
+          <h3>Physicians</h3>
+          <p>Carry out the medical assessment.</p>
+        </li>
+        <li>
+          <h3>Drug safety officers</h3>
+          <p>Manage cases and reports.</p>
+        </li>
+        <li>
+          <h3>Quality assurance</h3>
+          <p>Audits the system.</p>
+        </li>
+        <li>
+          <h3>IT</h3>
+          <p>Keeps the databases validated and the data safe.</p>
+        </li>
+      </ul>
       </div>
+      <ul class="hm-stats hm-row2"><li><strong>27</strong><span>specialists</span></li><li><strong class="hm-accent">83%</strong><span>with us for more than a year</span></li><li><strong>+23%</strong><span>team growth between 2024 and 2026</span></li><li><strong class="hm-accent">10+</strong><span>years with our key clients</span></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section section--bg" id="team" aria-labelledby="team-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">People</span>
-      <h2 class="reveal reveal-delay-1" id="team-title">The team</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      <p class="lead reveal reveal-delay-2">Physicians, pharmacists, biologists, quality managers and IT specialists work on the same cases from different angles.</p>
-      <div class="point-grid point-grid--4">
-        <div class="point reveal">
-          <h3 class="point__title">Physicians</h3>
-          <p class="point__text">Carry out the medical assessment.</p>
-        </div>
-        <div class="point reveal">
-          <h3 class="point__title">Drug safety officers</h3>
-          <p class="point__text">Manage cases and reports.</p>
-        </div>
-        <div class="point reveal">
-          <h3 class="point__title">Quality assurance</h3>
-          <p class="point__text">Audits the system.</p>
-        </div>
-        <div class="point reveal">
-          <h3 class="point__title">IT</h3>
-          <p class="point__text">Keeps the databases validated and the data safe.</p>
-        </div>
-      </div>
-      <div class="stats-bar__grid stats-bar__grid--inline">
-        <div class="stats-bar__item reveal">
-          <span class="stats-bar__number">27</span>
-          <p class="stats-bar__label">specialists</p>
-        </div>
-        <div class="stats-bar__item reveal">
-          <span class="stats-bar__number accent">83%</span>
-          <p class="stats-bar__label">with us for more than a year</p>
-        </div>
-        <div class="stats-bar__item reveal">
-          <span class="stats-bar__number">+23%</span>
-          <p class="stats-bar__label">team growth between 2024 and 2026</p>
-        </div>
-        <div class="stats-bar__item reveal">
-          <span class="stats-bar__number accent">10+</span>
-          <p class="stats-bar__label">years with our key clients</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="key-roles" aria-labelledby="roles-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Accountability</span>
-      <h2 class="reveal reveal-delay-1" id="roles-title">Key roles</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      <div class="point-grid point-grid--2">
-        <div class="point point--draft reveal">
-          <h3 class="point__title">EU-QPPV</h3>
-          <p class="point__text">Qualifications, years in pharmacovigilance, responsibilities.</p>
-          <p class="point__text"><span class="draft"><span class="draft__tag">Bozza</span> da confermare: profilo dell EU-QPPV: testo da fornire; pubblicare il nome?</span></p>
-        </div>
-        <div class="point point--draft reveal">
-          <h3 class="point__title">Head of Quality Assurance</h3>
-          <p class="point__text">Qualifications, years in pharmacovigilance, responsibilities.</p>
-          <p class="point__text"><span class="draft"><span class="draft__tag">Bozza</span> da confermare: profilo del responsabile QA: testo da fornire; pubblicare il nome?</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-banner" aria-labelledby="cta-title">
-    <div class="container">
-      <div class="cta-banner__inner">
-        
-        <h2 class="reveal reveal-delay-1" id="cta-title">Want to meet the people who would run your system?</h2>
-        
-        <div class="cta-banner__actions reveal reveal-delay-3">
-          <a href="contact.html" class="btn btn--white btn--lg">Arrange a call <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer class="footer" aria-labelledby="footer-heading">
+<footer class="footer closing" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="container">
+  <div class="container wrap">
+    <div class="footer__close">
+      <h2 class="hm-h2" id="cta-title">Want to meet the people who would run your system?</h2>
+      <a href="contact.html" class="btn btn--primary btn--lg">Arrange a call <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+    </div>
+    <div class="footer__main">
     <div class="footer__top">
       <div class="footer__brand">
         <a href="index.html" aria-label="Medical Affairs Consulting — Home">
@@ -224,7 +187,7 @@
       </div>
     </div>
 
-    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA), Italy · VAT IT04027560129 · REA VA-<span class="draft"><span class="draft__tag">Bozza</span> da confermare: numero REA</span> · Share capital €<span class="draft"><span class="draft__tag">Bozza</span> da confermare: capitale sociale versato</span> fully paid up</p>
+    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA), Italy · VAT IT04027560129</p>
 
     <div class="footer__bottom">
       <p>© 2026 Medical Affairs Consulting S.r.l.</p>
@@ -233,13 +196,13 @@
         <a href="privacy-clients-suppliers.html">Privacy for clients and suppliers</a>
         <a href="privacy-candidates.html">Privacy for candidates</a>
         <a href="cookie.html">Cookies</a>
-        <a href="#" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Cookie preferences</a>
+        <a href="#" role="button" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Cookie preferences</a>
       </nav>
+    </div>
     </div>
   </div>
 </footer>
 
-<div class="draft-ribbon" role="note"><strong>Bozza di lavoro</strong> · 2 punti da confermare in questa pagina</div>
-<script src="js/main.js?v=ddc5c898"></script>
+<script src="js/main.js?v=d08d8ef8"></script>
 </body>
 </html>

@@ -36,11 +36,11 @@ def render(c):
            'Audit del vostro sistema di farmacovigilanza e dei vostri fornitori; adeguamento dei contratti di subappalto al Reg. (UE) 2025/1466.')),
     ]
     mod_html = "".join(f"""
-        <article class="module reveal">
-          <span class="module__num">{i:02d}</span>
-          <h3 class="module__title">{a}</h3>
-          <p class="module__text">{b}</p>
-        </article>""" for i, (a, b) in enumerate(modules, 1))
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">{i:02d}</span>
+          <h3>{a}</h3>
+          <p>{b}</p>
+        </li>""" for i, (a, b) in enumerate(modules, 1))
 
     ma = [
         (t('Scientific service', 'Servizio scientifico'),
@@ -57,19 +57,10 @@ def render(c):
            'Per i team medici e di campo: prodotto, linee guida, come riconoscere e segnalare una reazione avversa.')),
     ]
     ma_html = "".join(f"""
-        <article class="module module--light reveal">
-          <h3 class="module__title">{a}</h3>
-          <p class="module__text">{b}</p>
-        </article>""" for a, b in ma)
-    ma_html += f"""
-        <article class="module module--light module--draft reveal">
-          <h3 class="module__title">{t('Scientific exchange with experts', 'Scientific exchange con gli esperti')}</h3>
-          <p class="module__text">{c.draft('servizio attivo? In caso contrario il riquadro va tolto')}</p>
-        </article>
-        <article class="module module--light module--draft reveal">
-          <h3 class="module__title">{t('Clinical research support', 'Supporto alla ricerca clinica')}</h3>
-          <p class="module__text">{c.draft('servizio attivo? (supporto alla ricerca clinica)')}</p>
-        </article>"""
+        <li>
+          <h3>{a}</h3>
+          <p>{b}</p>
+        </li>""" for a, b in ma)
 
     steps = c.steps([
         (t('Scope', 'Perimetro'), t('Products, countries, volumes, deadlines.', 'Prodotti, paesi, volumi, scadenze.')),
@@ -83,58 +74,48 @@ def render(c):
         t('Take the whole system, or one module', 'L\'intero sistema, o un solo modulo'),
         t('Each pharmacovigilance module below can be contracted on its own and connects to your existing system. Medical Affairs services are available alongside or separately.',
           'Ogni modulo di farmacovigilanza può essere affidato singolarmente e si collega al vostro sistema esistente. I servizi di Medical Affairs sono disponibili insieme o separatamente.'),
+        toc=[('pv-modules', t('Pharmacovigilance modules', 'Moduli di farmacovigilanza')),
+             ('medical-affairs', 'Medical Affairs'),
+             ('start', t('How we start', 'Come iniziamo'))],
     ) + f"""
 
-  <nav class="anchor-nav" aria-label="{t('On this page', 'In questa pagina')}">
-    <div class="container">
-      <a href="#pv-modules">{t('Pharmacovigilance modules', 'Moduli di farmacovigilanza')}</a>
-      <a href="#medical-affairs">Medical Affairs</a>
-      <a href="#start">{t('How we start', 'Come iniziamo')}</a>
-    </div>
-  </nav>
+  <!-- MODULES: the full system first, then ten numbered modules -->
+  <section class="hm-section hm-section--white" id="pv-modules" aria-labelledby="pv-modules-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="pv-modules-title">{t('Pharmacovigilance modules', 'Moduli di farmacovigilanza')}</h2>
 
-  <section class="section" id="pv-modules" aria-labelledby="pv-modules-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{t('Pharmacovigilance', 'Farmacovigilanza')}</span>
-      <h2 class="reveal reveal-delay-1" id="pv-modules-title">{t('Pharmacovigilance modules', 'Moduli di farmacovigilanza')}</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-
-      <a class="full-system reveal" href="{c.url('pv')}">
+      <div class="hm-feature">
+        <h3 class="hm-h3">{t('The full system', 'Il sistema completo')}</h3>
         <div>
-          <strong>{t('The full system', 'Il sistema completo')}</strong>
-          <span>{t(f'All the modules below as one pharmacovigilance system, as we run it today for {n.word("full_systems")} marketing authorisation holders (MAHs).',
-                   f'Tutti i moduli qui sotto come un unico sistema di farmacovigilanza, come lo gestiamo oggi per {n.word("full_systems")} titolari AIC.')}</span>
+          <p>{t(f'All the modules below as one pharmacovigilance system, as we run it today for {n.word("full_systems")} marketing authorisation holders (MAHs).',
+                f'Tutti i moduli qui sotto come un unico sistema di farmacovigilanza, come lo gestiamo oggi per {n.word("full_systems")} titolari AIC.')}</p>
+          <a href="{c.url('pv')}" class="hm-link">{t('The PV System', 'Il sistema PV')} {I['arrow']}</a>
         </div>
-        <span class="full-system__link">{t('The PV System', 'Il sistema PV')} {I['arrow']}</span>
-      </a>
-
-      <div class="module-grid">{mod_html}
       </div>
+
+      <ol class="hm-cols" style="--cols:2">{mod_html}
+      </ol>
     </div>
   </section>
 
-  <section class="section section--primary" id="medical-affairs" aria-labelledby="ma-title">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="section-label section-label--primary reveal">Medical Affairs</span>
-          <h2 class="reveal reveal-delay-1" id="ma-title">{t('Medical Affairs: scientific support that stands apart from promotion', 'Medical Affairs: supporto scientifico distinto dalla promozione')}</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
-        </div>
-        <p class="lead lead--on-dark reveal reveal-delay-2">{t(
+  <!-- MEDICAL AFFAIRS: the page's one dark band -->
+  <section class="hm-section hm-section--band" id="medical-affairs" aria-labelledby="ma-title">
+    <div class="wrap hm-wrap">
+      <div class="hm-split">
+        <h2 class="hm-h2" id="ma-title">{t('Medical Affairs: scientific support that stands apart from promotion', 'Medical Affairs: supporto scientifico distinto dalla promozione')}</h2>
+        <p class="hm-lead">{t(
             'Italian law requires every marketing authorisation holder to run a scientific service that is independent of marketing. We run it with you, or for you, and keep every answer traceable.',
             'La normativa italiana richiede a ogni titolare AIC un servizio scientifico indipendente dal marketing. Lo gestiamo con voi, o per voi, e ogni risposta resta tracciabile.')}</p>
       </div>
-      <div class="module-grid module-grid--2">{ma_html}
-      </div>
+      <ul class="hm-cols" style="--cols:4">{ma_html}
+      </ul>
     </div>
   </section>
 
-  <section class="section" id="start" aria-labelledby="start-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{t('Working together', 'Lavorare insieme')}</span>
-      <h2 class="reveal reveal-delay-1" id="start-title">{t('How we start', 'Come iniziamo')}</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
+  <!-- HOW WE START: four numbered steps -->
+  <section class="hm-section hm-section--fit" id="start" aria-labelledby="start-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="start-title">{t('How we start', 'Come iniziamo')}</h2>
       {steps}
     </div>
   </section>

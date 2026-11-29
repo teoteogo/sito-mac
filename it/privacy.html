@@ -21,24 +21,25 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1E5070">
 
   <link rel="icon" type="image/x-icon" href="../img/icona_MAC.ico">
-  <link rel="stylesheet" href="../css/fonts.css">
-  <link rel="stylesheet" href="../css/style.css?v=9e153583">
-  <link rel="stylesheet" href="../css/animations.css?v=cf64b793">
-  <link rel="stylesheet" href="../css/pages.css?v=905c8da4">
+  <link rel="stylesheet" href="../css/fonts.css?v=221d1568">
+  <link rel="stylesheet" href="../css/style.css?v=1a5cdc58">
+  <link rel="stylesheet" href="../css/animations.css?v=e0ded674">
+  <link rel="stylesheet" href="../css/pages.css?v=b9345cdb">
   <!-- Avacy Cookie Consent -->
   <script id='oil-configuration' type='application/configuration' data-remote-config='https://mac.avacy-cdn.com/config/mac/65ab896f-76fb-4433-afff-9be727943f87/banner.json'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oilstub.min.js'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oil.min.js'></script>
 </head>
-<body>
+<body class="page-privacy site-v2">
 
-<a class="skip-link" href="#main">Vai al contenuto</a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<header>
+<header class="nav">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
   <nav class="navbar" aria-label="Navigazione principale">
-    <div class="navbar__inner">
+    <div class="navbar__inner wrap">
       <a href="index.html" class="navbar__logo" aria-label="Medical Affairs Consulting — Home">
         <img src="../img/mac-logo.png" alt="MAC — Medical Affairs Consulting" width="180" height="44">
       </a>
@@ -76,16 +77,17 @@
 </header>
 
 <main id="main">
-  <section class="page-header">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Informativa legale</span>
-      <h1 class="reveal reveal-delay-1">Privacy Policy</h1>
-      <p class="reveal reveal-delay-2">Informativa sul trattamento dei dati personali ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR).</p>
+  <section class="sub-hero" aria-labelledby="page-title">
+    <div class="wrap hm-wrap sub-hero__inner">
+      <p class="sub-hero__kicker">Informativa legale</p>
+      <h1 id="page-title">Privacy Policy</h1>
+      <p class="sub-hero__lead">Informativa sul trattamento dei dati personali ai sensi dell'art. 13 del Regolamento UE 2016/679 (GDPR).</p>
+      <div class="sub-hero__end"></div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container" style="max-width:800px;">
+  <section class="legal-body">
+    <div class="wrap hm-wrap">
 
       <div class="prose reveal">
 
@@ -143,9 +145,10 @@
   </section>
 </main>
 
-<footer class="footer" aria-labelledby="footer-heading">
+<footer class="footer closing" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="container">
+  <div class="container wrap">
+    <div class="footer__main">
     <div class="footer__top">
       <div class="footer__brand">
         <a href="index.html" aria-label="Medical Affairs Consulting — Home">
@@ -189,7 +192,7 @@
       </div>
     </div>
 
-    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA) · P.IVA 04027560129 · REA VA-<span class="draft"><span class="draft__tag">Bozza</span> da confermare: numero REA</span> · Cap. soc. €<span class="draft"><span class="draft__tag">Bozza</span> da confermare: capitale sociale versato</span> i.v.</p>
+    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA) · P.IVA 04027560129</p>
 
     <div class="footer__bottom">
       <p>© 2026 Medical Affairs Consulting S.r.l.</p>
@@ -198,12 +201,13 @@
         <a href="privacy-clienti-fornitori.html">Privacy clienti e fornitori</a>
         <a href="privacy-candidati.html">Privacy candidati</a>
         <a href="cookie.html">Cookie</a>
-        <a href="#" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Preferenze cookie</a>
+        <a href="#" role="button" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Preferenze cookie</a>
       </nav>
+    </div>
     </div>
   </div>
 </footer>
 
-<script src="../js/main.js?v=ddc5c898"></script>
+<script src="../js/main.js?v=d08d8ef8"></script>
 </body>
 </html>

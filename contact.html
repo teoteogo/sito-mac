@@ -20,24 +20,25 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1E5070">
 
   <link rel="icon" type="image/x-icon" href="img/icona_MAC.ico">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css?v=9e153583">
-  <link rel="stylesheet" href="css/animations.css?v=cf64b793">
-  <link rel="stylesheet" href="css/pages.css?v=905c8da4">
+  <link rel="stylesheet" href="css/fonts.css?v=221d1568">
+  <link rel="stylesheet" href="css/style.css?v=1a5cdc58">
+  <link rel="stylesheet" href="css/animations.css?v=e0ded674">
+  <link rel="stylesheet" href="css/pages.css?v=b9345cdb">
   <!-- Avacy Cookie Consent -->
   <script id='oil-configuration' type='application/configuration' data-remote-config='https://mac.avacy-cdn.com/config/mac/65ab896f-76fb-4433-afff-9be727943f87/banner.json'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oilstub.min.js'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oil.min.js'></script>
 </head>
-<body>
+<body class="page-contact site-v2">
 
-<a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<header>
+<header class="nav">
+  <a class="skip-link" href="#main">Skip to content</a>
   <nav class="navbar" aria-label="Main navigation">
-    <div class="navbar__inner">
+    <div class="navbar__inner wrap">
       <a href="index.html" class="navbar__logo" aria-label="Medical Affairs Consulting — Home">
         <img src="img/mac-logo.png" alt="MAC — Medical Affairs Consulting" width="180" height="44">
       </a>
@@ -75,72 +76,50 @@
 </header>
 
 <main id="main">
-  <section class="page-header">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">Contact</span>
-      <h1 class="reveal reveal-delay-1">Tell us what you need to cover</h1>
-      <p class="reveal reveal-delay-2">Write to us. We reply within one working day, and your message goes straight to the pharmacovigilance team.</p>
+  <section class="sub-hero" aria-labelledby="page-title">
+    <div class="wrap hm-wrap sub-hero__inner">
+      <p class="sub-hero__kicker">Contact</p>
+      <h1 id="page-title">Tell us what you need to cover</h1>
+      <p class="sub-hero__lead">Write to us. We reply within one working day, and your message goes straight to the pharmacovigilance team.</p>
+      <div class="sub-hero__end"></div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="contact-layout">
-
-        <div class="contact-form-col">
-          <span class="section-label section-label--primary reveal">Your first message</span>
-          <h2 class="reveal reveal-delay-1">What to include</h2>
-          <ul class="tick-list reveal reveal-delay-2">
-            <li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Products and countries</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Case volumes per year</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Services you are considering</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Upcoming deadlines, such as an inspection, a PSUR or a change of QPPV</span></li>
-          </ul>
-          <div class="reveal reveal-delay-2" style="margin-top:2rem;">
-            <a href="mailto:contactus@med-af-consulting.it?subject=Pharmacovigilance%20enquiry&amp;body=Products%20and%20countries%3A%0A%0ACase%20volumes%20per%20year%3A%0A%0AServices%20we%20are%20considering%3A%0A%0AUpcoming%20deadlines%3A%0A" class="btn btn--primary btn--lg"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Write to us</a>
-            <p class="contact-email">or write to <a href="mailto:contactus@med-af-consulting.it">contactus@med-af-consulting.it</a></p>
-            <p class="contact-note">Before writing, please read how we handle your data.
-              <a href="privacy-clients-suppliers.html">Privacy notice</a></p>
-          </div>
-          <p class="contact-warning reveal reveal-delay-3" role="note">Please do not send patient data or adverse reaction reports to this address.</p>
+  <!-- ONE SCREEN: what to write on the left line, the details on the split line -->
+  <section class="hm-section hm-section--white" id="write" aria-labelledby="include-title">
+    <div class="wrap hm-wrap hm-split">
+      <div>
+        <h2 class="hm-h2" id="include-title">What to include</h2>
+        <ul class="hm-rows hm-rows--plain hm-rows--num">
+        <li><h3>Products and countries</h3></li>
+        <li><h3>Case volumes per year</h3></li>
+        <li><h3>Services you are considering</h3></li>
+        <li><h3>Upcoming deadlines, such as an inspection, a PSUR or a change of QPPV</h3></li>
+      </ul>
+        <div class="hm-actions">
+          <a href="mailto:contactus@med-af-consulting.it?subject=Pharmacovigilance%20enquiry&amp;body=Products%20and%20countries%3A%0A%0ACase%20volumes%20per%20year%3A%0A%0AServices%20we%20are%20considering%3A%0A%0AUpcoming%20deadlines%3A%0A" class="btn btn--primary btn--lg">Write to us <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
         </div>
-
-        <div class="contact-info-col">
-          <span class="section-label section-label--primary reveal">Where to find us</span>
-          <h2 class="reveal reveal-delay-1">Contact details</h2>
-
-          <hr class="contact-info-divider">
-          <div class="contact-info-item reveal reveal-delay-2">
-            <span class="contact-info-label">Email</span>
-            <span class="contact-info-detail"><a href="mailto:contactus@med-af-consulting.it">contactus@med-af-consulting.it</a></span>
-          </div>
-
-          <hr class="contact-info-divider">
-          <div class="contact-info-item reveal reveal-delay-3">
-            <span class="contact-info-label">Telephone</span>
-            <span class="contact-info-detail"><span class="draft"><span class="draft__tag">Bozza</span> da confermare: numero di centralino</span></span>
-          </div>
-
-          <hr class="contact-info-divider">
-          <div class="contact-info-item reveal reveal-delay-4">
-            <span class="contact-info-label">Address</span>
-            <address class="contact-info-detail" style="font-style:normal;">
-              Medical Affairs Consulting S.r.l.<br>Corso Italia 39<br>21047 Saronno (VA), Italy
-            </address>
-          </div>
-
-          <hr class="contact-info-divider">
-          <div class="contact-info-item reveal reveal-delay-5">
-            <span class="contact-info-label">LinkedIn</span>
-            <span class="contact-info-detail"><a href="https://www.linkedin.com/company/med-af-consulting" target="_blank" rel="noopener">Medical Affairs Consulting</a></span>
-          </div>
-        </div>
-
+        <p class="hm-note">or write to <a href="mailto:contactus@med-af-consulting.it">contactus@med-af-consulting.it</a>.
+          Before writing, please read how we handle your data:
+          <a href="privacy-clients-suppliers.html">privacy notice</a>.</p>
+        <p class="hm-warning" role="note">Please do not send patient data or adverse reaction reports to this address.</p>
+      </div>
+      <div>
+        <h2 class="hm-h3" id="details-title">Contact details</h2>
+        <dl class="hm-dl" aria-labelledby="details-title">
+          <div><dt>Email</dt><dd><a href="mailto:contactus@med-af-consulting.it">contactus@med-af-consulting.it</a></dd></div>
+          <div><dt>Address</dt><dd><address>Medical Affairs Consulting S.r.l.<br>Corso Italia 39<br>21047 Saronno (VA), Italy</address></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/med-af-consulting" target="_blank" rel="noopener">Medical Affairs Consulting</a></dd></div>
+        </dl>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer" aria-labelledby="footer-heading">
+<footer class="footer closing" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="container">
+  <div class="container wrap">
+    <div class="footer__main">
     <div class="footer__top">
       <div class="footer__brand">
         <a href="index.html" aria-label="Medical Affairs Consulting — Home">
@@ -184,7 +163,7 @@
       </div>
     </div>
 
-    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA), Italy · VAT IT04027560129 · REA VA-<span class="draft"><span class="draft__tag">Bozza</span> da confermare: numero REA</span> · Share capital €<span class="draft"><span class="draft__tag">Bozza</span> da confermare: capitale sociale versato</span> fully paid up</p>
+    <p class="footer__legal">Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA), Italy · VAT IT04027560129</p>
 
     <div class="footer__bottom">
       <p>© 2026 Medical Affairs Consulting S.r.l.</p>
@@ -193,13 +172,13 @@
         <a href="privacy-clients-suppliers.html">Privacy for clients and suppliers</a>
         <a href="privacy-candidates.html">Privacy for candidates</a>
         <a href="cookie.html">Cookies</a>
-        <a href="#" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Cookie preferences</a>
+        <a href="#" role="button" onclick="if(window.AS_OIL){AS_OIL.showPreferenceCenter();}return false;">Cookie preferences</a>
       </nav>
+    </div>
     </div>
   </div>
 </footer>
 
-<div class="draft-ribbon" role="note"><strong>Bozza di lavoro</strong> · 1 punto da confermare in questa pagina</div>
-<script src="js/main.js?v=ddc5c898"></script>
+<script src="js/main.js?v=d08d8ef8"></script>
 </body>
 </html>

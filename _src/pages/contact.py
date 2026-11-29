@@ -30,58 +30,29 @@ def render(c):
           'Scriveteci. Rispondiamo entro un giorno lavorativo, e il vostro messaggio arriva direttamente al team di farmacovigilanza.'),
     ) + f"""
 
-  <section class="section">
-    <div class="container">
-      <div class="contact-layout">
-
-        <div class="contact-form-col">
-          <span class="section-label section-label--primary reveal">{t('Your first message', 'Il primo messaggio')}</span>
-          <h2 class="reveal reveal-delay-1">{t('What to include', 'Cosa indicarci')}</h2>
-          <ul class="tick-list reveal reveal-delay-2">
-            {''.join(f'<li>{I["check"]}<span>{x}</span></li>' for x in items)}
-          </ul>
-          <div class="reveal reveal-delay-2" style="margin-top:2rem;">
-            <a href="{mailto}" class="btn btn--primary btn--lg">{I['mail']} {t('Write to us', 'Scriveteci')}</a>
-            <p class="contact-email">{t('or write to', 'oppure scrivete a')} <a href="mailto:{build.EMAIL}">{build.EMAIL}</a></p>
-            <p class="contact-note">{t('Before writing, please read how we handle your data.', 'Prima di scriverci, leggete come trattiamo i vostri dati.')}
-              <a href="{c.url('privacy-clients')}">{t('Privacy notice', 'Informativa privacy')}</a></p>
-          </div>
-          <p class="contact-warning reveal reveal-delay-3" role="note">{t(
-              'Please do not send patient data or adverse reaction reports to this address.',
-              'Non inviate a questo indirizzo dati di pazienti o segnalazioni di reazioni avverse.')}</p>
+  <!-- ONE SCREEN: what to write on the left line, the details on the split line -->
+  <section class="hm-section hm-section--white" id="write" aria-labelledby="include-title">
+    <div class="wrap hm-wrap hm-split">
+      <div>
+        <h2 class="hm-h2" id="include-title">{t('What to include', 'Cosa indicarci')}</h2>
+        {c.rows([(x, '') for x in items], 'hm-rows--plain hm-rows--num')}
+        <div class="hm-actions">
+          <a href="{mailto}" class="btn btn--primary btn--lg">{t('Write to us', 'Scriveteci')} {I['arrow']}</a>
         </div>
-
-        <div class="contact-info-col">
-          <span class="section-label section-label--primary reveal">{t('Where to find us', 'Dove siamo')}</span>
-          <h2 class="reveal reveal-delay-1">{t('Contact details', 'Recapiti')}</h2>
-
-          <hr class="contact-info-divider">
-          <div class="contact-info-item reveal reveal-delay-2">
-            <span class="contact-info-label">Email</span>
-            <span class="contact-info-detail"><a href="mailto:{build.EMAIL}">{build.EMAIL}</a></span>
-          </div>
-
-          <hr class="contact-info-divider">
-          <div class="contact-info-item reveal reveal-delay-3">
-            <span class="contact-info-label">{t('Telephone', 'Telefono')}</span>
-            <span class="contact-info-detail">{c.draft('numero di centralino')}</span>
-          </div>
-
-          <hr class="contact-info-divider">
-          <div class="contact-info-item reveal reveal-delay-4">
-            <span class="contact-info-label">{t('Address', 'Indirizzo')}</span>
-            <address class="contact-info-detail" style="font-style:normal;">
-              Medical Affairs Consulting S.r.l.<br>Corso Italia 39<br>21047 Saronno (VA){t(', Italy', '')}
-            </address>
-          </div>
-
-          <hr class="contact-info-divider">
-          <div class="contact-info-item reveal reveal-delay-5">
-            <span class="contact-info-label">LinkedIn</span>
-            <span class="contact-info-detail"><a href="{build.LINKEDIN}" target="_blank" rel="noopener">Medical Affairs Consulting</a></span>
-          </div>
-        </div>
-
+        <p class="hm-note">{t('or write to', 'oppure scrivete a')} <a href="mailto:{build.EMAIL}">{build.EMAIL}</a>.
+          {t('Before writing, please read how we handle your data:', 'Prima di scriverci, leggete come trattiamo i vostri dati:')}
+          <a href="{c.url('privacy-clients')}">{t('privacy notice', 'informativa privacy')}</a>.</p>
+        <p class="hm-warning" role="note">{t(
+            'Please do not send patient data or adverse reaction reports to this address.',
+            'Non inviate a questo indirizzo dati di pazienti o segnalazioni di reazioni avverse.')}</p>
+      </div>
+      <div>
+        <h2 class="hm-h3" id="details-title">{t('Contact details', 'Recapiti')}</h2>
+        <dl class="hm-dl" aria-labelledby="details-title">
+          <div><dt>Email</dt><dd><a href="mailto:{build.EMAIL}">{build.EMAIL}</a></dd></div>
+          <div><dt>{t('Address', 'Indirizzo')}</dt><dd><address>Medical Affairs Consulting S.r.l.<br>Corso Italia 39<br>21047 Saronno (VA){t(', Italy', '')}</address></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="{build.LINKEDIN}" target="_blank" rel="noopener">Medical Affairs Consulting</a></dd></div>
+        </dl>
       </div>
     </div>
   </section>"""

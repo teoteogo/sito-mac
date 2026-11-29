@@ -5,11 +5,11 @@ def render(c):
     t, I = c.t, c.icon
 
     def points(items, cls=""):
-        return f'<div class="point-grid {cls}">' + "".join(f"""
-        <div class="point reveal">
-          <h3 class="point__title">{a}</h3>
-          <p class="point__text">{b}</p>
-        </div>""" for a, b in items) + "\n      </div>"
+        return f'<ul class="hm-cols" style="--cols:{cls}">' + "".join(f"""
+        <li>
+          <h3>{a}</h3>
+          <p>{b}</p>
+        </li>""" for a, b in items) + "\n      </ul>"
 
     qms = points([
         (t('Written procedures', 'Procedure scritte'),
@@ -24,7 +24,7 @@ def render(c):
         (t('Trained people', 'Persone formate'),
          t('Each role has a training plan and documented proof of competence. Training is updated whenever a regulation changes.',
            'Ogni ruolo ha un piano di formazione e una verifica documentata delle competenze. La formazione si aggiorna a ogni cambiamento normativo.')),
-    ], "point-grid--2")
+    ], "2")
 
     improve = [
         (t('We measure.', 'Misuriamo.'),
@@ -43,14 +43,7 @@ def render(c):
          t('New guidance and regulations are assessed for impact and brought into procedures through change control.',
            'Nuove linee guida e nuovi regolamenti sono valutati per impatto e recepiti nelle procedure tramite change control.')),
     ]
-    improve_html = "".join(f"""
-          <li class="timeline__item reveal">
-            <span class="timeline__num">{i}</span>
-            <div>
-              <h3 class="timeline__title">{a}</h3>
-              <p class="timeline__text">{b}</p>
-            </div>
-          </li>""" for i, (a, b) in enumerate(improve, 1))
+    improve_html = c.rows(improve, "hm-rows--num")
 
     security = points([
         (t('Access by role and project', 'Accesso per ruolo e per progetto'),
@@ -67,7 +60,7 @@ def render(c):
         (t('Our role under GDPR', 'Il nostro ruolo ai sensi del GDPR'),
          t('We act as data processor for the marketing authorisation holder, under a written agreement (Article 28 GDPR). Product and commercial information is covered by confidentiality agreements.',
            'Operiamo come responsabile del trattamento per conto del titolare AIC, con atto di nomina (art. 28 GDPR). Le informazioni di prodotto e commerciali sono coperte da accordi di riservatezza.')),
-    ], "point-grid--3")
+    ], "3")
 
     standards = [
         t('EU good pharmacovigilance practices (GVP)', 'Good pharmacovigilance practices (GVP) dell\'UE'),
@@ -97,70 +90,63 @@ def render(c):
            'Costruiamo collaborazioni su legalità, qualità e rispetto reciproco, con partner che condividono elevati standard professionali ed etici.')),
     ]
     ethics_html = "".join(f"""
-        <div class="etica-item">
-          <div class="etica-item-top"><span class="etica-num">{i:02d}</span><h3>{a}</h3></div>
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">{i:02d}</span>
+          <h3>{a}</h3>
           <p>{b}</p>
-        </div>""" for i, (a, b) in enumerate(ethics, 1))
+        </li>""" for i, (a, b) in enumerate(ethics, 1))
 
     body = c.page_header(
         t('Quality &amp; Data', 'Qualità e dati'),
         t('Quality and data protection', 'Qualità e protezione dei dati'),
         t('The guarantees behind the system: documented procedures, validated databases, and health data handled under clear rules.',
           'Le garanzie dietro al sistema: procedure documentate, database validati e dati sanitari trattati con regole chiare.'),
-        bg="bussola.webp",
+        toc=[('quality-system', t('Quality system', 'Sistema qualità')),
+             ('improvement', t('How the system improves', 'Come il sistema migliora')),
+             ('data-protection', t('Security and data', 'Sicurezza e dati')),
+             ('standards', t('Standards', 'Standard')),
+             ('ethics-code', t('Principles', 'Principi'))],
     ) + f"""
 
-  <section class="section" id="quality-system" aria-labelledby="qms-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{t('Quality system', 'Sistema qualità')}</span>
-      <h2 class="reveal reveal-delay-1" id="qms-title">{t('A quality system built on GVP', 'Un sistema qualità costruito sulle GVP')}</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
+  <!-- QUALITY SYSTEM: four guarantees, the standards as the second row -->
+  <section class="hm-section hm-section--white" id="quality-system" aria-labelledby="qms-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="qms-title">{t('A quality system built on GVP', 'Un sistema qualità costruito sulle GVP')}</h2>
       {qms}
-    </div>
-  </section>
-
-  <section class="section section--bg" id="improvement" aria-labelledby="improve-title">
-    <div class="container">
-      <div class="split split--top">
-        <div>
-          <span class="section-label section-label--primary reveal">{t('Improvement', 'Miglioramento')}</span>
-          <h2 class="reveal reveal-delay-1" id="improve-title">{t('How the system improves', 'Come il sistema migliora')}</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
-          <p class="lead reveal reveal-delay-2">{t(
-              'A quality system is judged by what happens when something goes wrong or something changes. This is what happens here.',
-              'Un sistema qualità si giudica da ciò che accade quando qualcosa va storto o qualcosa cambia. Da noi accade questo.')}</p>
-        </div>
-        <ol class="timeline">{improve_html}
-        </ol>
+      <div class="hm-split hm-row2" id="standards">
+        <h3 class="hm-h3" id="std-title">{t('Standards we work to', 'Gli standard con cui lavoriamo')}</h3>
+        {c.rows([(x, '') for x in standards], 'hm-rows--plain')}
       </div>
     </div>
   </section>
 
-  <section class="section" id="data-protection" aria-labelledby="sec-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{t('Data', 'Dati')}</span>
-      <h2 class="reveal reveal-delay-1" id="sec-title">{t('Security and data protection', 'Sicurezza e protezione dei dati')}</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
+  <!-- IMPROVEMENT: the claim on the left, five numbered rows on the split line -->
+  <section class="hm-section" id="improvement" aria-labelledby="improve-title">
+    <div class="wrap hm-wrap hm-split">
+      <div>
+        <h2 class="hm-h2" id="improve-title">{t('How the system improves', 'Come il sistema migliora')}</h2>
+        <p class="hm-lead hm-intro">{t(
+            'A quality system is judged by what happens when something goes wrong or something changes. This is what happens here.',
+            'Un sistema qualità si giudica da ciò che accade quando qualcosa va storto o qualcosa cambia. Da noi accade questo.')}</p>
+      </div>
+      {improve_html}
+    </div>
+  </section>
+
+  <!-- DATA: the page's one dark band -->
+  <section class="hm-section hm-section--band" id="data-protection" aria-labelledby="sec-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="sec-title">{t('Security and data protection', 'Sicurezza e protezione dei dati')}</h2>
       {security}
     </div>
   </section>
 
-  <section class="section section--bg" id="standards" aria-labelledby="std-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{t('References', 'Riferimenti')}</span>
-      <h2 class="reveal reveal-delay-1" id="std-title">{t('Standards we work to', 'Gli standard con cui lavoriamo')}</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      <ul class="standards reveal">{''.join(f'<li>{I["check"]}<span>{s}</span></li>' for s in standards)}</ul>
-    </div>
-  </section>
-
-  <section class="section" id="ethics-code" aria-labelledby="ethics-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{t('Code of ethics', 'Codice etico')}</span>
-      <h2 class="reveal reveal-delay-1" id="ethics-title">{t('The principles behind every working relationship', 'I principi dietro ogni rapporto di lavoro')}</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      <div class="etica-grid reveal">{ethics_html}
-      </div>
+  <!-- CODE OF ETHICS: six numbered principles -->
+  <section class="hm-section hm-section--white" id="ethics-code" aria-labelledby="ethics-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="ethics-title">{t('The principles behind every working relationship', 'I principi dietro ogni rapporto di lavoro')}</h2>
+      <ol class="hm-cols">{ethics_html}
+      </ol>
     </div>
   </section>
 {c.cta(t('Qualifying us as a vendor?', 'Ci state qualificando come fornitore?'),

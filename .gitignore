@@ -1,3 +1,7 @@
 BRIEF.md
 test/
 .claude/
+.taste-skill/
+skills-lock.json
+RESTYLE.md
+__pycache__/

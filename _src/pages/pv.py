@@ -1,8 +1,8 @@
-"""The PV System — section 5.2 of the copy document (new page)."""
+"""The PV System — section 5.2 of the copy document (2026 redesign, see RESTYLE.md)."""
 
 
 def render(c):
-    t, n = c.t, c.n
+    t, n, I = c.t, c.n, c.icon
 
     rows = [
         (t('A qualified person, resident and operating in the EU/EEA.', 'Una persona qualificata che risiede e opera in UE/SEE.'),
@@ -34,13 +34,13 @@ def render(c):
            'Procedure documentate, indicatori di compliance e audit basati sul rischio, estesi ai nostri fornitori.')),
     ]
     table = "".join(f"""
-          <tr class="reveal">
-            <td class="oblig__num">{i:02d}</td>
-            <th scope="row">{a}</th>
-            <td>{b}</td>
+          <tr role="row">
+            <td role="cell" class="pv-oblig__n">{i:02d}</td>
+            <th role="rowheader" scope="row">{a}</th>
+            <td role="cell">{b}</td>
           </tr>""" for i, (a, b) in enumerate(rows, 1))
 
-    steps = c.steps([
+    steps = [
         (t('Gap assessment and plan', 'Gap assessment e piano'),
          t('We review your current system and agree a documented transition plan with dates.',
            'Esaminiamo il sistema attuale e concordiamo un piano di transizione documentato, con le date.')),
@@ -53,26 +53,62 @@ def render(c):
         (t('Go-live and close follow-up', 'Avvio e affiancamento'),
          t('We take over operations and review the first weeks with you.',
            'Prendiamo in carico le attività e rivediamo con voi le prime settimane.')),
-    ])
+    ]
+    step_items = "".join(f"""
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">{i:02d}</span>
+          <h3>{a}</h3>
+          <p>{b}</p>
+        </li>""" for i, (a, b) in enumerate(steps, 1))
 
-    body = c.page_header(
-        t('The PV System', 'Il sistema PV'),
-        t('A complete pharmacovigilance system, run for you', 'Un sistema di farmacovigilanza completo, gestito per voi'),
-        t(f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system. Legal responsibility stays with the marketing authorisation holder (MAH), as the law requires. Who does what is written into the contract and the pharmacovigilance system master file (PSMF). {c.draft("numero di titolari AIC con sistema completo: non compare nella company presentation")}',
-          f'Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza. La responsabilità legale resta del titolare AIC, come prevede la normativa. Chi fa cosa è scritto nel contratto e nel PSMF. {c.draft("numero di titolari AIC con sistema completo: non compare nella company presentation")}'),
-    ) + f"""
+    reg = [
+        t('Subcontracts must define roles, data exchange and audit rights.', 'I contratti di subappalto devono definire ruoli, scambio dei dati e diritti di audit.'),
+        t('A subcontractor cannot pass work on without written consent.', 'Il fornitore non può affidare attività a terzi senza consenso scritto.'),
+        t('Major and critical deviations go into the PSMF.', 'Le deviazioni maggiori e critiche vanno nel PSMF.'),
+        t('Risk-based audits cover every pharmacovigilance activity, vendors included.', 'Gli audit basati sul rischio coprono ogni attività di farmacovigilanza, fornitori inclusi.'),
+    ]
+    reg_items = "".join(f"\n            <li>{x}</li>" for x in reg)
 
-  <section class="section" aria-labelledby="oblig-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{t('Coverage', 'Copertura')}</span>
-      <h2 class="reveal reveal-delay-1" id="oblig-title">{t('Your obligations, and how we cover them', 'I vostri obblighi, e come li copriamo')}</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      <table class="oblig">
+    body = f"""
+  <!-- HERO: the promise, who carries what, one action -->
+  <section class="hm-hero sub-hero" aria-labelledby="hero-title" data-enter>
+    <div class="wrap hm-wrap sub-hero__inner">
+      <div class="hero-text">
+      <p class="hm-kicker">{t('The PV System', 'Il sistema PV')}</p>
+      <h1 class="hm-h1" id="hero-title">{t('A complete pharmacovigilance system, <span class="text-primary">run for you</span>',
+                                           'Un sistema di farmacovigilanza completo, <span class="text-primary">gestito per voi</span>')}</h1>
+      <div class="hm-hero__row">
+        <p class="hm-lead">{t(
+            f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system.',
+            f'Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza.')}</p>
+        <p class="hm-proof">{t(
+            'Legal responsibility stays with the marketing authorisation holder (MAH), as the law requires. Who does what is written into the contract and the pharmacovigilance system master file (PSMF).',
+            'La responsabilità legale resta del titolare AIC, come prevede la normativa. Chi fa cosa è scritto nel contratto e nel PSMF.')}</p>
+      </div>
+      <div class="hm-actions">
+        <a href="{c.url('contact')}" class="btn btn--primary btn--lg">{t('Plan a transition', 'Pianifichiamo la transizione')} {I['arrow']}</a>
+        <a href="#oblig" class="btn btn--outline btn--lg">{t('See what we cover', 'Cosa copriamo')}</a>
+      </div>
+      </div>
+      <nav class="sub-hero__toc" aria-label="{t('On this page', 'In questa pagina')}">
+        <a href="#oblig"><span>01</span>{t('Your obligations', 'I vostri obblighi')}</a>
+        <a href="#governance"><span>02</span>{t('Who does what', 'Chi fa cosa')}</a>
+        <a href="#transition"><span>03</span>{t('Moving to MAC', 'Il trasferimento')}</a>
+        <a href="#regulation-2025-1466"><span>04</span>{t('Regulation (EU) 2025/1466', 'Reg. (UE) 2025/1466')}</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- COVERAGE: nine obligations, each on the split line -->
+  <section class="hm-section hm-section--white" id="oblig" aria-labelledby="oblig-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="oblig-title">{t('Your obligations, and how we cover them', 'I vostri obblighi, e come li copriamo')}</h2>
+      <table class="pv-oblig" role="table">
         <thead>
-          <tr>
-            <th scope="col"><span class="sr-only">#</span></th>
-            <th scope="col">{t('What the MAH must have', 'Cosa deve avere il titolare AIC')}</th>
-            <th scope="col">{t('How we cover it', 'Come lo copriamo')}</th>
+          <tr role="row">
+            <th role="columnheader" scope="col"><span class="sr-only">#</span></th>
+            <th role="columnheader" scope="col">{t('What the MAH must have', 'Cosa deve avere il titolare AIC')}</th>
+            <th role="columnheader" scope="col">{t('How we cover it', 'Come lo copriamo')}</th>
           </tr>
         </thead>
         <tbody>{table}
@@ -81,73 +117,54 @@ def render(c):
     </div>
   </section>
 
-  <section class="section section--bg" aria-labelledby="who-title">
-    <div class="container">
-      <div class="split">
+  <!-- GOVERNANCE, with inspections as the second row: the one brand band -->
+  <section class="hm-section hm-section--band" id="governance" aria-labelledby="who-title">
+    <div class="wrap hm-wrap">
+      <div class="hm-split">
+        <h2 class="hm-h2" id="who-title">{t('Who does what', 'Chi fa cosa')}</h2>
         <div>
-          <span class="section-label section-label--primary reveal">{t('Governance', 'Governance')}</span>
-          <h2 class="reveal reveal-delay-1" id="who-title">{t('Who does what', 'Chi fa cosa')}</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
-        </div>
-        <div class="reveal reveal-delay-2">
-          <p class="lead">{t('You keep the decisions that belong to the MAH. We run the operations and report on them.',
-                             'A voi restano le decisioni che spettano al titolare AIC. Noi gestiamo le attività operative e ne rendiamo conto.')}</p>
-          <p>{t('The contract and the safety data exchange agreement (SDEA) set out roles, data flows, timelines and your right to audit us. You receive compliance indicators at the frequency we agree, and you always know who your contacts are.',
+          <p class="hm-lead">{t('You keep the decisions that belong to the MAH. We run the operations and report on them.',
+                                'A voi restano le decisioni che spettano al titolare AIC. Noi gestiamo le attività operative e ne rendiamo conto.')}</p>
+          <p class="pv-follow">{t('The contract and the safety data exchange agreement (SDEA) set out roles, data flows, timelines and your right to audit us. You receive compliance indicators at the frequency we agree, and you always know who your contacts are.',
                 'Il contratto e l\'accordo di scambio dei dati di sicurezza (SDEA) definiscono ruoli, flussi di dati, tempi e il vostro diritto di sottoporci ad audit. Ricevete gli indicatori di compliance con la frequenza concordata e sapete sempre chi sono i vostri referenti.')}</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="transition" aria-labelledby="transition-title">
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{t('Transition', 'Transizione')}</span>
-      <h2 class="reveal reveal-delay-1" id="transition-title">{t('Moving your system to MAC', 'Trasferire il vostro sistema a MAC')}</h2>
-      <div class="section-divider reveal reveal-delay-2"></div>
-      {steps}
-      <p class="section-note reveal">{t('A typical transition takes', 'Una transizione tipica richiede')} {c.draft('durata tipica reale di una transizione')}.</p>
-    </div>
-  </section>
-
-  <section class="section section--bg" id="regulation-2025-1466" aria-labelledby="reg-title">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="section-label section-label--primary reveal">{t('Regulation', 'Normativa')}</span>
-          <h2 class="reveal reveal-delay-1" id="reg-title">{t('What Regulation (EU) 2025/1466 asks of outsourced pharmacovigilance', 'Cosa chiede il Reg. (UE) 2025/1466 a chi esternalizza la farmacovigilanza')}</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
-        </div>
-        <div class="reveal reveal-delay-2">
-          <p>{t('Since 12 February 2026:', 'Dal 12 febbraio 2026:')}</p>
-          <ul class="tick-list">
-            <li>{c.icon['check']}<span>{t('Subcontracts must define roles, data exchange and audit rights.', 'I contratti di subappalto devono definire ruoli, scambio dei dati e diritti di audit.')}</span></li>
-            <li>{c.icon['check']}<span>{t('A subcontractor cannot pass work on without written consent.', 'Il fornitore non può affidare attività a terzi senza consenso scritto.')}</span></li>
-            <li>{c.icon['check']}<span>{t('Major and critical deviations go into the PSMF.', 'Le deviazioni maggiori e critiche vanno nel PSMF.')}</span></li>
-            <li>{c.icon['check']}<span>{t('Risk-based audits cover every pharmacovigilance activity, vendors included.', 'Gli audit basati sul rischio coprono ogni attività di farmacovigilanza, fornitori inclusi.')}</span></li>
-          </ul>
-          <p>{t('Our contracts and procedures are built on these requirements', 'I nostri contratti e le nostre procedure sono costruiti su questi requisiti')} {c.draft('adeguamento effettivo di contratti e procedure al Reg. (UE) 2025/1466; testo del regolamento da rileggere sulla fonte ufficiale')}.</p>
-        </div>
+      <div class="hm-split pv-insp" id="inspection">
+        <h3 class="hm-h3" id="insp-title">{t('When the inspector arrives', 'Quando arriva l\'ispettore')}</h3>
+        <p class="hm-lead">{t('We prepare the PSMF and the supporting evidence, take part in the inspection with you and manage the corrective actions that follow',
+                              'Prepariamo il PSMF e le evidenze a supporto, partecipiamo all\'ispezione al vostro fianco e gestiamo le azioni correttive successive')}.</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="inspection" aria-labelledby="insp-title">
-    <div class="container">
-      <div class="split">
-        <div>
-          <span class="section-label section-label--primary reveal">{t('Inspections', 'Ispezioni')}</span>
-          <h2 class="reveal reveal-delay-1" id="insp-title">{t('When the inspector arrives', 'Quando arriva l\'ispettore')}</h2>
-          <div class="section-divider reveal reveal-delay-2"></div>
-        </div>
-        <div class="reveal reveal-delay-2">
-          <p class="lead">{t('We prepare the PSMF and the supporting evidence, take part in the inspection with you and manage the corrective actions that follow',
-                             'Prepariamo il PSMF e le evidenze a supporto, partecipiamo all\'ispezione al vostro fianco e gestiamo le azioni correttive successive')} {c.draft('perimetro del supporto in ispezione')}.</p>
-        </div>
-      </div>
+  <!-- TRANSITION: four numbered steps -->
+  <section class="hm-section" id="transition" aria-labelledby="transition-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="transition-title">{t('Moving your system to MAC', 'Trasferire il vostro sistema a MAC')}</h2>
+      <ol class="hm-steps pv-steps">{step_items}
+      </ol>
     </div>
   </section>
-{c.cta(t('Planning to outsource, or to change provider?', 'State valutando di esternalizzare, o di cambiare fornitore?'),
-       t('Plan a transition', 'Pianifichiamo la transizione'))}"""
+
+  <!-- REGULATION (EU) 2025/1466 -->
+  <section class="hm-section hm-section--white" id="regulation-2025-1466" aria-labelledby="reg-title">
+    <div class="wrap hm-wrap hm-split">
+      <h2 class="hm-h2" id="reg-title">{t('What Regulation (EU) 2025/1466 asks of outsourced pharmacovigilance', 'Cosa chiede il Reg. (UE) 2025/1466 a chi esternalizza la farmacovigilanza')}</h2>
+      <div>
+        <p class="hm-label">{t('Since 12 February 2026:', 'Dal 12 febbraio 2026:')}</p>
+        <ul class="hm-rows pv-reg">{reg_items}
+        </ul>
+        <p class="pv-follow">{t('Our contracts and procedures are built on these requirements', 'I nostri contratti e le nostre procedure sono costruiti su questi requisiti')}.</p>
+      </div>
+    </div>
+  </section>"""
+
+    close = f"""
+    <div class="footer__close">
+      <h2 class="hm-h2" id="cta-title">{t('Planning to outsource, or to change provider?', 'State valutando di esternalizzare, o di cambiare fornitore?')}</h2>
+      <p>{t('We reply within one working day.', 'Rispondiamo entro un giorno lavorativo.')}</p>
+      <a href="{c.url('contact')}" class="btn btn--primary btn--lg">{t('Plan a transition', 'Pianifichiamo la transizione')} {I['arrow']}</a>
+    </div>"""
 
     return {
         "title": t("Full pharmacovigilance outsourcing: EU-QPPV, PSMF, transition · MAC",
@@ -155,4 +172,7 @@ def render(c):
         "desc": t("What full pharmacovigilance outsourcing covers: EU-QPPV and PSMF, cases, literature, aggregate reports, signals, product data, governance and a documented transition plan.",
                   "Cosa copre l'outsourcing completo della farmacovigilanza: EU-QPPV e PSMF, casi, letteratura, report aggregati, segnali, dati di prodotto, governance e un piano di transizione documentato."),
         "body": body,
+        "close": close,
+        # The hero enters once on load; without script it simply stands.
+        "head": "\n  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),900)</script>",
     }

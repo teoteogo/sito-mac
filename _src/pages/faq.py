@@ -22,13 +22,11 @@ def render(c):
          t(f'In four steps: gap assessment and plan; agreements, QPPV and PSMF; data migration; go-live. Dates are set in a documented plan. <a href="{c.url("pv", "transition")}">Moving your system to MAC</a>',
            f'In quattro passi: gap assessment e piano; accordi, QPPV e PSMF; migrazione dei dati; avvio. Le date sono fissate in un piano documentato. <a href="{c.url("pv", "transition")}">Trasferire il vostro sistema a MAC</a>')),
         (t('Where is our data kept?', 'Dove sono conservati i dati?'),
-         t(f'{c.draft("sede dei dati e fornitori cloud")} Access to each client project is granted by role and project training, through VPN with multi-factor authentication.',
-           f'{c.draft("sede dei dati e fornitori cloud")} L\'accesso a ogni progetto cliente è concesso per ruolo e formazione sul progetto, tramite VPN con autenticazione a più fattori.')),
+         t(f'Access to each client project is granted by role and project training, through VPN with multi-factor authentication.',
+           f'L\'accesso a ogni progetto cliente è concesso per ruolo e formazione sul progetto, tramite VPN con autenticazione a più fattori.')),
         (t('What changes with Regulation (EU) 2025/1466?', 'Cosa cambia con il Reg. (UE) 2025/1466?'),
          t('Since 12 February 2026, subcontracts must set out roles, data exchange and audit rights, and audits must cover vendors. We can review your existing contracts against it.',
            'Dal 12 febbraio 2026 i contratti di subappalto devono definire ruoli, scambio dei dati e diritti di audit, e gli audit devono coprire i fornitori. Possiamo verificare i vostri contratti esistenti.')),
-        (t('Do you cover the UK and Switzerland?', 'Coprite Regno Unito e Svizzera?'),
-         c.draft('ruolo esatto verso MHRA e Swissmedic; risposta da scrivere')),
         (t('What is the legal basis?', 'Qual è la base giuridica?'),
          t('Regulation (EC) No 726/2004 and Directive 2001/83/EC, as amended in 2010, and Implementing Regulation (EU) No 520/2012 as amended by Regulation (EU) 2025/1466.',
            'Reg. (CE) n. 726/2004 e Direttiva 2001/83/CE, come modificati nel 2010, e Reg. di esecuzione (UE) n. 520/2012 come modificato dal Reg. (UE) 2025/1466.')),
@@ -36,7 +34,7 @@ def render(c):
 
     items = "".join(f"""
           <div class="accordion__item">
-            <h2 class="accordion__heading"><button class="accordion__trigger" aria-expanded="false">{q}{I['plus']}</button></h2>
+            <h3 class="accordion__heading"><button class="accordion__trigger" aria-expanded="false">{q}{I['plus']}</button></h3>
             <div class="accordion__body"><div class="accordion__content"><p>{a}</p></div></div>
           </div>""" for q, a in qa)
 
@@ -56,9 +54,11 @@ def render(c):
           'Risposte brevi su come esternalizzare la farmacovigilanza a MAC. Se la vostra domanda non c\'è, scriveteci.'),
     ) + f"""
 
-  <section class="section section--bg">
-    <div class="container" style="max-width:900px;">
-      <div class="accordion reveal">{items}
+  <!-- QUESTIONS: plain rows, one open at a time -->
+  <section class="hm-section hm-section--white hm-section--fit" id="questions" aria-labelledby="questions-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="questions-title">{t('Outsourcing pharmacovigilance to MAC', 'Esternalizzare la farmacovigilanza a MAC')}</h2>
+      <div class="accordion">{items}
       </div>
     </div>
   </section>

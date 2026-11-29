@@ -136,6 +136,7 @@ class Ctx:
         self.a = "" if lang == "en" else "../"  # prefix for shared assets
         self.n = Figures(lang)
         self.drafts = []  # (scope, note)
+        self.close_html = ""  # set by cta(): the closing call shown as the footer's first row
         self.icon = ICON
 
     def t(self, en, it):
@@ -165,49 +166,57 @@ class Ctx:
                 f'da confermare: {html.escape(note)}</span>')
 
     # ---- shared components -------------------------------------------------
-    def page_header(self, label, h1, sub, bg=None):
-        style = ""
-        if bg:
-            style = (' style="background: linear-gradient(135deg, rgba(13,46,85,.82) 0%, rgba(26,80,116,.74) 60%, '
-                     f"rgba(38,112,158,.66) 100%), url('{self.a}img/{bg}') center/cover no-repeat;\"")
+    def page_header(self, label, h1, sub, bg=None, toc=None):
+        """Secondary-page hero: the blue band (css .sub-hero).
+        toc: optional [(anchor, label), ...] shown as a numbered index at the foot.
+        bg is kept for old calls and ignored: every inner page shares one band."""
+        if toc:
+            links = "".join(f'\n        <a href="#{a}"><span>{i:02d}</span>{l}</a>'
+                            for i, (a, l) in enumerate(toc, 1))
+            foot = (f'\n      <nav class="sub-hero__toc" style="--toc-n:{len(toc)}" '
+                    f'aria-label="{self.t("On this page", "In questa pagina")}">{links}\n      </nav>')
+        else:
+            foot = '\n      <div class="sub-hero__end"></div>'
         return f"""
-  <section class="page-header"{style}>
-    <div class="container">
-      <span class="section-label section-label--primary reveal">{label}</span>
-      <h1 class="reveal reveal-delay-1">{h1}</h1>
-      <p class="reveal reveal-delay-2">{sub}</p>
+  <section class="sub-hero" aria-labelledby="page-title">
+    <div class="wrap hm-wrap sub-hero__inner">
+      <p class="sub-hero__kicker">{label}</p>
+      <h1 id="page-title">{h1}</h1>
+      <p class="sub-hero__lead">{sub}</p>{foot}
     </div>
   </section>"""
 
     def cta(self, h2, btn, text="", href=None, label=None):
+        """Closing call: rendered as the first row of the footer (one closing screen).
+        Returns "" so pages can keep calling it at the end of their body."""
         href = href or self.url("contact")
-        lab = f'<span class="section-label reveal">{label}</span>' if label else ""
-        txt = f'<p class="reveal reveal-delay-2">{text}</p>' if text else ""
-        return f"""
-  <section class="cta-banner" aria-labelledby="cta-title">
-    <div class="container">
-      <div class="cta-banner__inner">
-        {lab}
-        <h2 class="reveal reveal-delay-1" id="cta-title">{h2}</h2>
-        {txt}
-        <div class="cta-banner__actions reveal reveal-delay-3">
-          <a href="{href}" class="btn btn--white btn--lg">{btn} {ICON['arrow']}</a>
-        </div>
-      </div>
-    </div>
-  </section>"""
+        ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        txt = f"\n      <p>{text}</p>" if text else ""
+        self.close_html = f"""
+    <div class="footer__close">
+      <h2 class="hm-h2" id="cta-title">{h2}</h2>{txt}
+      <a href="{href}" class="btn btn--primary btn--lg"{ext}>{btn} {ICON['arrow']}</a>
+    </div>"""
+        return ""
 
-    def steps(self, items):
-        out = ['<div class="how-steps">']
-        for i, (title, desc) in enumerate(items, 1):
-            out.append(f"""
-        <div class="how-step reveal reveal-delay-{i - 1}">
-          <div class="how-step__num">{i}</div>
-          <h3 class="how-step__title">{title}</h3>
-          <p class="how-step__desc">{desc}</p>
-        </div>""")
-        out.append("</div>")
-        return "".join(out)
+    def steps(self, items, cls="pv-steps"):
+        """Numbered columns (01, 02 ...) on a light ground."""
+        lis = "".join(f"""
+        <li>
+          <span class="hm-steps__n" aria-hidden="true">{i:02d}</span>
+          <h3>{a}</h3>
+          <p>{b}</p>
+        </li>""" for i, (a, b) in enumerate(items, 1))
+        return f'<ol class="hm-steps {cls}">{lis}\n      </ol>'
+
+    def rows(self, items, cls=""):
+        """Plain rows: title + sentence, each closed by a 1px rule."""
+        lis = "".join(f"""
+        <li>
+          <h3>{a}</h3>
+          <p>{b}</p>
+        </li>""" if b else f"\n        <li><h3>{a}</h3></li>" for a, b in items)
+        return f'<ul class="hm-rows {cls}">{lis}\n      </ul>'
 
 
 # ---------------------------------------------------------------------------
@@ -247,20 +256,20 @@ def head(c, page):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1E5070">
 
   <link rel="icon" type="image/x-icon" href="{c.a}img/icona_MAC.ico">
-  <link rel="stylesheet" href="{c.a}css/fonts.css">
+  <link rel="stylesheet" href="{c.a}{ver('css/fonts.css')}">
   <link rel="stylesheet" href="{c.a}{ver('css/style.css')}">
   <link rel="stylesheet" href="{c.a}{ver('css/animations.css')}">
-  <link rel="stylesheet" href="{c.a}{ver('css/pages.css')}">{jsonld}
+  <link rel="stylesheet" href="{c.a}{ver('css/pages.css')}">{page.get('head', '')}{jsonld}
   <!-- Avacy Cookie Consent -->
   <script id='oil-configuration' type='application/configuration' data-remote-config='https://mac.avacy-cdn.com/config/mac/65ab896f-76fb-4433-afff-9be727943f87/banner.json'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oilstub.min.js'></script>
   <script src='https://mac.avacy-cdn.com/current/dist/oil.min.js'></script>
 </head>
-<body>
+<body class="page-{c.key} site-v2">
 
-<a class="skip-link" href="#main">{t('Skip to content', 'Vai al contenuto')}</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 """
 
@@ -280,9 +289,10 @@ def navbar(c):
             f'<span aria-hidden="true">|</span>'
             f'<a href="{it_href}" lang="it" hreflang="it"{it_cls}>IT</a>')
     contact = t("Contact us", "Contattateci")
-    return f"""<header>
+    return f"""<header class="nav">
+  <a class="skip-link" href="#main">{t('Skip to content', 'Vai al contenuto')}</a>
   <nav class="navbar" aria-label="{t('Main navigation', 'Navigazione principale')}">
-    <div class="navbar__inner">
+    <div class="navbar__inner wrap">
       <a href="{c.url('home')}" class="navbar__logo" aria-label="Medical Affairs Consulting — Home">
         <img src="{c.a}img/mac-logo.png" alt="MAC — Medical Affairs Consulting" width="180" height="44">
       </a>
@@ -311,17 +321,17 @@ def navbar(c):
 """
 
 
-def footer(c):
+def footer(c, close=""):
+    """close: optional closing call rendered as the footer's first row (home)."""
     t = c.t
     d = lambda note: c.draft(note, scope="footer")
-    legal_en = (f"Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA), Italy · VAT IT04027560129 · "
-                f"REA VA-{d('numero REA')} · Share capital €{d('capitale sociale versato')} fully paid up")
-    legal_it = (f"Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA) · P.IVA 04027560129 · "
-                f"REA VA-{d('numero REA')} · Cap. soc. €{d('capitale sociale versato')} i.v.")
+    legal_en = (f"Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA), Italy · VAT IT04027560129")
+    legal_it = (f"Medical Affairs Consulting S.r.l. · Corso Italia 39, 21047 Saronno (VA) · P.IVA 04027560129")
     return f"""
-<footer class="footer" aria-labelledby="footer-heading">
+<footer class="footer closing" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">Footer</h2>
-  <div class="container">
+  <div class="container wrap">{close}
+    <div class="footer__main">
     <div class="footer__top">
       <div class="footer__brand">
         <a href="{c.url('home')}" aria-label="Medical Affairs Consulting — Home">
@@ -375,8 +385,9 @@ def footer(c):
         <a href="{c.url('privacy-clients')}">{t('Privacy for clients and suppliers', 'Privacy clienti e fornitori')}</a>
         <a href="{c.url('privacy-candidates')}">{t('Privacy for candidates', 'Privacy candidati')}</a>
         <a href="{c.url('cookie')}">{t('Cookies', 'Cookie')}</a>
-        <a href="#" onclick="if(window.AS_OIL){{AS_OIL.showPreferenceCenter();}}return false;">{t('Cookie preferences', 'Preferenze cookie')}</a>
+        <a href="#" role="button" onclick="if(window.AS_OIL){{AS_OIL.showPreferenceCenter();}}return false;">{t('Cookie preferences', 'Preferenze cookie')}</a>
       </nav>
+    </div>
     </div>
   </div>
 </footer>
@@ -385,7 +396,7 @@ def footer(c):
 
 def render_page(c, page):
     body = page["body"]
-    foot = footer(c)
+    foot = footer(c, page.get("close") or c.close_html)
     page_drafts = [n for s, n in c.drafts if s == "page"]
     ribbon = ""
     if page_drafts:
@@ -421,6 +432,14 @@ def legal_page(c):
     body = (SRC / "legal" / c.lang / f"{c.key}.html").read_text(encoding="utf-8")
     body = body.replace("@@alt@@", c.alt())
     body = re.sub(r"@@([a-z-]+)@@", lambda m: c.url(m.group(1)), body)
+    # The legal texts keep their own header markup; rebuild it as the shared band.
+    m = re.search(r'<section class="page-header">.*?<span[^>]*>(.*?)</span>\s*<h1[^>]*>(.*?)</h1>\s*<p[^>]*>(.*?)</p>.*?</section>',
+                  body, re.S)
+    if m:
+        body = body[:m.start()] + c.page_header(m.group(1), m.group(2), m.group(3)).strip() + body[m.end():]
+    # The text sits on the page frame: the old centred container becomes the shared wrap.
+    body = body.replace('<section class="section">', '<section class="legal-body">', 1)
+    body = re.sub(r'<div class="container" style="max-width:\s*\d+px;?">', '<div class="wrap hm-wrap">', body, count=1)
     i = 0 if c.lang == "en" else 1
     return {"title": LEGAL_META[c.key][i], "desc": LEGAL_DESC[c.key][i],
             "robots": "noindex, follow", "body": "\n  " + body.strip()}
