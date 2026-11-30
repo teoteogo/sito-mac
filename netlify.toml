@@ -1,0 +1,9 @@
+# Netlify is used only for review previews of non-main branches.
+# The live site stays on GitHub Pages; this file is ignored there.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

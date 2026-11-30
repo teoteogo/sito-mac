@@ -8,6 +8,10 @@ rilancia il build. `python3 _src/build.py --release` fallisce finché resta anch
 ## Tutte le pagine (footer)
 
 
+## Lavora con noi (`careers.html` · `it/lavora-con-noi.html`)
+
+- [ ] ruoli, attività, requisiti dello stage e percorso: da confrontare con le job description
+
 ## Numeri
 
 - [x] Valori di `data/numeri.json` verificati sulla company presentation 2026.

@@ -14,6 +14,9 @@ Sito statico di Medical Affairs Consulting S.r.l. su GitHub Pages (`www.med-af-c
 - Menu, footer, meta, hreflang, sitemap, redirect e 404 stanno in `_src/build.py`.
 - I testi legali (privacy, cookie) sono in `_src/legal/<lingua>/`: si cambiano solo su richiesta.
 - **Numeri:** un'unica fonte, `data/numeri.json`. Mai scrivere un numero a mano nelle pagine.
+- **Ruoli e percorso:** un'unica fonte, `data/ruoli.json` (stage, data entry, DSO junior e senior, medical
+  expert, QA). Lavora con noi li mostra in `#roles` e `#path`. Niente annunci di lavoro: solo candidature
+  spontanee a recruiting@med-af-consulting.it, con il ruolo nell'oggetto.
 - **Bozze:** un dato non confermato si marca con `c.draft('nota')`; il build lo elenca in `BOZZE.md`
   e lo evidenzia in giallo. `python3 _src/build.py --release` fallisce finché ne resta una.
   Nessun testo va su `main` con una bozza aperta.
@@ -31,7 +34,8 @@ MAC è un **sistema di farmacovigilanza esternalizzato e verificabile**; il Medi
 secondo pilastro. Non una consulenza generalista. Promessa: “Your pharmacovigilance system,
 inspection-ready.” Percorso del lettore: Home → The PV System → Quality & Data → Contact.
 
-Menu (identico ovunque): Home · The PV System · Services · Quality & Data · About · Insights · [Contact us].
+Menu (identico ovunque): Home · The PV System · Services · Quality & Data · About · Insights · Careers · [Contact us].
+Fino a 1320px il menu è a hamburger; tra 1321 e 1440px voci a 28px di distanza, sopra a 40px.
 Nel footer: FAQ, Careers, tre informative privacy, cookie, riga legale.
 
 Ogni pagina: H1 (promessa) → sottotitolo → prova (numero datato o fatto) → sezioni H2 che aprono

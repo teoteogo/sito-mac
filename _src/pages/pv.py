@@ -61,6 +61,26 @@ def render(c):
           <p>{b}</p>
         </li>""" for i, (a, b) in enumerate(steps, 1))
 
+    project = [
+        (t('Progress meetings', 'Riunioni di avanzamento'),
+         t('We meet you throughout the project, daily, weekly or monthly as the project requires, and review the status of every open activity.',
+           'Ci incontriamo con voi per tutta la durata del progetto, ogni giorno, ogni settimana o ogni mese a seconda delle esigenze, e rivediamo lo stato di ogni attività aperta.')),
+        (t('Activities tracked', 'Attività tracciate'),
+         t('Every activity is tracked with its status, from the moment it opens until it is closed.',
+           'Ogni attività è tracciata con il suo stato, da quando si apre a quando si chiude.')),
+        (t('Deadlines on record', 'Scadenze documentate'),
+         t('Regulatory and contractual deadlines, such as submission dates and the data lock point of each periodic report, are written into the project plan.',
+           'Le scadenze normative e contrattuali, come le date di trasmissione e la data lock point di ogni report periodico, sono scritte nel piano di progetto.')),
+        (t('A shared mailbox for each project', 'Una casella condivisa per ogni progetto'),
+         t('Messages reach the whole project team, nothing depends on one person\'s inbox, and every exchange stays on record.',
+           'I messaggi arrivano a tutto il gruppo di progetto, nulla dipende dalla casella di una sola persona e ogni scambio resta agli atti.')),
+    ]
+    project_html = '<ul class="hm-cols" style="--cols:2">' + "".join(f"""
+        <li>
+          <h3>{a}</h3>
+          <p>{b}</p>
+        </li>""" for a, b in project) + "\n      </ul>"
+
     reg = [
         t('Subcontracts must define roles, data exchange and audit rights.', 'I contratti di subappalto devono definire ruoli, scambio dei dati e diritti di audit.'),
         t('A subcontractor cannot pass work on without written consent.', 'Il fornitore non può affidare attività a terzi senza consenso scritto.'),
@@ -90,11 +110,12 @@ def render(c):
         <a href="#oblig" class="btn btn--outline btn--lg">{t('See what we cover', 'Cosa copriamo')}</a>
       </div>
       </div>
-      <nav class="sub-hero__toc" aria-label="{t('On this page', 'In questa pagina')}">
+      <nav class="sub-hero__toc" style="--toc-n:5" aria-label="{t('On this page', 'In questa pagina')}">
         <a href="#oblig"><span>01</span>{t('Your obligations', 'I vostri obblighi')}</a>
         <a href="#governance"><span>02</span>{t('Who does what', 'Chi fa cosa')}</a>
-        <a href="#transition"><span>03</span>{t('Moving to MAC', 'Il trasferimento')}</a>
-        <a href="#regulation-2025-1466"><span>04</span>{t('Regulation (EU) 2025/1466', 'Reg. (UE) 2025/1466')}</a>
+        <a href="#project-management"><span>03</span>{t('How projects run', 'Gestione dei progetti')}</a>
+        <a href="#transition"><span>04</span>{t('Moving to MAC', 'Il trasferimento')}</a>
+        <a href="#regulation-2025-1466"><span>05</span>{t('Regulation (EU) 2025/1466', 'Reg. (UE) 2025/1466')}</a>
       </nav>
     </div>
   </section>
@@ -134,6 +155,22 @@ def render(c):
         <p class="hm-lead">{t('We prepare the PSMF and the supporting evidence, take part in the inspection with you and manage the corrective actions that follow',
                               'Prepariamo il PSMF e le evidenze a supporto, partecipiamo all\'ispezione al vostro fianco e gestiamo le azioni correttive successive')}.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- PROJECT MANAGEMENT: the evidence of oversight, four guarantees -->
+  <section class="hm-section hm-section--white" id="project-management" aria-labelledby="pm-title">
+    <div class="wrap hm-wrap">
+      <div class="hm-split">
+        <h2 class="hm-h2" id="pm-title">{t('How every project is run', 'Come gestiamo ogni progetto')}</h2>
+        <div>
+          <p class="hm-lead">{t('You always know where each activity stands, and you can show it.',
+                                'Sapete sempre a che punto è ogni attività, e potete dimostrarlo.')}</p>
+          <p class="pv-follow">{t('The law leaves the MAH responsible for what it outsources, so it needs evidence that it oversees the work. Progress meetings, tracked activities, documented deadlines and a dedicated mailbox give you that evidence for audits and inspections.',
+                'La normativa lascia al titolare AIC la responsabilità di ciò che esternalizza: serve quindi l\'evidenza che ne supervisiona il lavoro. Riunioni di avanzamento, attività tracciate, scadenze documentate e una casella dedicata ve la danno, per gli audit e per le ispezioni.')}</p>
+        </div>
+      </div>
+      {project_html}
     </div>
   </section>
 

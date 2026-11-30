@@ -60,6 +60,7 @@ MENU = [  # key, EN label, IT label
     ("quality", "Quality &amp; Data", "Qualità e dati"),
     ("about", "About", "Chi siamo"),
     ("insights", "Insights", "Approfondimenti"),
+    ("careers", "Careers", "Lavora con noi"),
 ]
 
 # Old URLs (before EN moved to the root) -> new location, as small redirect pages.
@@ -127,6 +128,11 @@ class Figures:
     def word(self, name, cap=False):
         w = WORDS[self.lang].get(self.d[name], str(self.d[name]))
         return w.capitalize() if cap else w
+
+
+def roles():
+    """Pharmacovigilance roles at MAC (data/ruoli.json)."""
+    return json.loads((ROOT / "data" / "ruoli.json").read_text(encoding="utf-8"))
 
 
 class Ctx:
@@ -259,6 +265,8 @@ def head(c, page):
   <meta name="theme-color" content="#1E5070">
 
   <link rel="icon" type="image/x-icon" href="{c.a}img/icona_MAC.ico">
+  <link rel="preload" href="{c.a}fonts/Archivo-latin-v25-LydOxI.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{c.a}fonts/LibreFranklin-latin-v20-iUf2zc.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{c.a}{ver('css/fonts.css')}">
   <link rel="stylesheet" href="{c.a}{ver('css/style.css')}">
   <link rel="stylesheet" href="{c.a}{ver('css/animations.css')}">

@@ -10,9 +10,10 @@
 }
 .skip-link:focus { transform: none; color: #fff; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-/* ── Navbar: six entries ─────────────────────────────────────────────────── */
-@media (min-width: 1025px) and (max-width: 1240px) {
-  .navbar__menu { gap: var(--space-4); }
+/* ── Navbar: seven entries, compact up to 1440px ────────────────────────────────────────────────── */
+@media (min-width: 1441px) { .navbar__menu { gap: 40px; } }
+@media (min-width: 1321px) and (max-width: 1440px) {
+  .navbar__menu { gap: 28px; }
   .navbar__menu a { font-size: .875rem; }
   .navbar__logo img { width: 150px; height: auto; }
 }
@@ -189,7 +190,7 @@ html:has(.site-v2) { scroll-behavior: auto; }
 .site-v2 .lang-switcher a.active, .site-v2 .lang-switcher a:hover { color: var(--color-primary-dark); }
 .site-v2 .lang-switcher span { color: var(--color-muted); }
 .site-v2 .navbar__hamburger { width: 44px; height: 44px; justify-content: center; padding: 8px; }
-@media (max-width: 1160px) {
+@media (max-width: 1320px) {
   .site-v2 .navbar__menu { display: none; }
   .site-v2 .navbar__hamburger { display: flex; }
   .site-v2 .navbar__actions .btn { display: none; }
@@ -664,4 +665,85 @@ html.m-enter:not(.m-enter-done) .hm-hero[data-enter] .hm-facts { animation: hm-e
 }
 @media (max-width: 639px) {
   .site-v2:not(.page-home) .hm-section { min-height: 0; padding: 56px 0; }
+}
+
+
+/* ── Draft markers (removed before publication) ──────────────────────────── */
+.draft {
+  display: inline; padding: .1em .45em; border-radius: 4px;
+  background: #FFF4CC; color: #5B4300; border: 1px dashed #C99A00;
+  font-size: .85em; font-weight: 500; line-height: 1.5; text-transform: none; letter-spacing: 0;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.draft__tag {
+  font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .8em; color: #8A5A00;
+}
+.draft-ribbon {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 900;
+  background: #FFF4CC; color: #5B4300; border: 1px solid #C99A00;
+  border-radius: var(--radius-full); padding: .5rem 1rem;
+  font-size: var(--text-xs); box-shadow: var(--shadow-md);
+}
+@media print { .draft-ribbon { display: none; } }
+
+/* Careers: one row per role. Left: level, title, brief, areas. Right: what you do, what you need, next step. */
+.roles { margin-top: var(--space-10); border-top: 1px solid var(--hm-rule); }
+.role { display: grid; gap: var(--space-6); padding: var(--space-10) 0; border-bottom: 1px solid var(--hm-rule); scroll-margin-top: var(--navbar-height, 76px); }
+.site-v2 main .role__level {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: var(--space-3);
+  font-size: .8125rem; font-weight: 500; letter-spacing: .02em; color: var(--color-primary-dark);
+}
+.role__level::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
+.role__level--entry::before { background: #9DBED3; }
+.role__level--senior::before { background: var(--color-primary-dark); }
+.role__level--specialist::before { background: var(--color-accent); }
+.site-v2 main .role__brief { margin-top: var(--space-3); font-size: 1.0625rem; line-height: 1.55; }
+.role__areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-4); }
+.role__areas li {
+  padding: 4px 10px; border: 1px solid var(--hm-rule); border-radius: 999px;
+  font-size: .8125rem; font-weight: 500; line-height: 1.4; color: var(--color-text);
+}
+.role__body { display: grid; gap: var(--space-6); }
+.role__list { margin-top: var(--space-2); }
+.role__list li { position: relative; padding: var(--space-1) 0 var(--space-1) var(--space-5); line-height: 1.5; }
+.role__list li::before { content: ""; position: absolute; left: 0; top: .95em; width: 8px; height: 2px; background: var(--color-primary); }
+.role__list--req li::before { background: var(--color-accent); }
+.role__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); padding-top: var(--space-4); border-top: 1px dashed var(--hm-rule); }
+.site-v2 main .role__next { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.role__open {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  background: var(--color-accent); color: #fff; font-weight: 500; font-size: .9375rem;
+}
+.role__open:hover { background: #B8461F; color: #fff; }
+.role__open svg { width: 16px; height: 16px; }
+@media (min-width: 1024px) {
+  .roles { margin-top: var(--space-12); }
+  .role { grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+  .role__head { grid-column: 1 / span 5; }
+  .role__body { grid-column: 7 / span 6; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .role__foot { grid-column: 1 / -1; }
+}
+.path__spec { margin-top: var(--space-8); }
+.hm-steps h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--hm-rule); text-underline-offset: 4px; }
+.hm-steps h3 a:hover { text-decoration-color: currentColor; }
+
+
+/* ── Page changes: a soft cross-fade between pages, the bar stays put ────────
+   Cross-document view transitions (Chrome, Edge, Safari 18.2+). Browsers without
+   them get a short fade-in of the page content instead. */
+@view-transition { navigation: auto; }
+.navbar { view-transition-name: site-bar; }
+::view-transition-group(site-bar) { animation: none; }
+::view-transition-old(root) { animation: mac-fade-out .22s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: mac-fade-in .38s cubic-bezier(0, 0, .2, 1) .06s both; }
+@keyframes mac-fade-out { to { opacity: 0; } }
+@keyframes mac-fade-in { from { opacity: 0; transform: translateY(6px); } }
+@supports not (view-transition-name: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    main { animation: mac-fade-in .38s cubic-bezier(0, 0, .2, 1) both; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

@@ -52,6 +52,7 @@ def render(c):
           <div><dt>Email</dt><dd><a href="mailto:{build.EMAIL}">{build.EMAIL}</a></dd></div>
           <div><dt>{t('Address', 'Indirizzo')}</dt><dd><address>Medical Affairs Consulting S.r.l.<br>Corso Italia 39<br>21047 Saronno (VA){t(', Italy', '')}</address></dd></div>
           <div><dt>LinkedIn</dt><dd><a href="{build.LINKEDIN}" target="_blank" rel="noopener">Medical Affairs Consulting</a></dd></div>
+          <div><dt>{t('Careers', 'Lavora con noi')}</dt><dd><a href="{c.url('careers')}">{t('Roles and spontaneous applications', 'Ruoli e candidature spontanee')}</a></dd></div>
         </dl>
       </div>
     </div>

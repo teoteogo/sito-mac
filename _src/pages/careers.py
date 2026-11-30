@@ -1,8 +1,13 @@
-"""Careers — footer page. Italian uses the informal "tu" here (and only here)."""
+"""Careers — footer page. Italian uses the informal "tu" here (and only here).
+
+Roles come from data/ruoli.json. There are no job ads: every application is spontaneous."""
+from urllib.parse import quote
+
+import build
 
 
 def render(c):
-    t, I = c.t, c.icon
+    t, I, L = c.t, c.icon, c.lang
 
     values = [
         (t('Structured GVP training', 'Formazione GVP strutturata'),
@@ -22,24 +27,65 @@ def render(c):
           <p>{b}</p>
         </li>""" for i, (a, b) in enumerate(values, 1))
 
-    profiles = [
-        (t('Quality Assurance, pharmacovigilance (senior)', 'Quality Assurance di farmacovigilanza (senior)'),
-         t('5+ years in pharmacovigilance QA. Excellent knowledge of EU/EEA pharmacovigilance legislation.',
-           'Almeno 5 anni in QA di farmacovigilanza. Ottima conoscenza della normativa UE/SEE di farmacovigilanza.')),
-        (t('Medical Expert (senior)', 'Medical Expert (senior)'),
-         t('Degree in medicine. 2+ years of medical activities in pharmacovigilance.',
-           'Laurea in medicina. Almeno 2 anni di attività mediche in farmacovigilanza.')),
-        (t('Drug Safety Officer (senior)', 'Drug Safety Officer (senior)'),
-         t('Pharmacist or biologist. 2+ years in pharmacovigilance.',
-           'Farmacista o biologo. Almeno 2 anni in farmacovigilanza.')),
-        (t('Drug Safety Officer (junior)', 'Drug Safety Officer (junior)'),
-         t('Pharmacist or biologist. 6 months to 2 years in pharmacovigilance.',
-           'Farmacista o biologo. Da 6 mesi a 2 anni in farmacovigilanza.')),
-        (t('Data Entry Officer', 'Data Entry Officer'),
-         t('Pharmacist or biologist. Up to 6 months in pharmacovigilance or in processing individual case safety reports (ICSRs).',
-           'Farmacista o biologo. Fino a 6 mesi in farmacovigilanza o nella gestione degli ICSR.')),
-    ]
-    prof = c.rows(profiles)
+    # ---- roles (data/ruoli.json) and the open positions that point to them ----
+    R = build.roles()
+    jobs_mail = R["email"]
+    by_id = {r["id"]: r for r in R["ruoli"]}
+    level = {
+        "entry": t('Entry level', 'Ingresso'), "junior": 'Junior', "senior": 'Senior',
+        "specialist": t('Specialist', 'Specialista'),
+    }
+    draft = (" " + c.draft("ruoli, attività, requisiti dello stage e percorso: da confrontare con le job description")) if R.get("bozza") else ""
+
+    def ul(items, cls):
+        return f'<ul class="{cls}">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+    def role(r):
+        rid = r["id"]
+        title = r["titolo"][L]
+        areas = "".join(f"<li>{R['aree'][a][L]}</li>" for a in r["aree"])
+        nxt = by_id.get(r.get("poi") or "")
+        next_html = (f'<p class="role__next"><span class="hm-label">{t("Next step", "Il passo successivo")}</span> '
+                     f'<a href="#role-{nxt["id"]}">{nxt["titolo"][L]}</a></p>') if nxt else ""
+        subj = quote(t(f"Spontaneous application: {title}", f"Candidatura spontanea: {title}"))
+        cta = (f'<a href="mailto:{jobs_mail}?subject={subj}" class="hm-link">'
+               f'{t("Apply for this role", "Candidati per questo ruolo")} {I["arrow"]}</a>')
+        return f"""
+      <article class="role" id="role-{rid}" aria-labelledby="role-{rid}-title">
+        <div class="role__head">
+          <p class="role__level role__level--{r['livello']}">{level[r['livello']]}</p>
+          <h3 class="hm-h3" id="role-{rid}-title">{title}</h3>
+          <p class="role__brief">{r['in_breve'][L]}</p>
+          <ul class="role__areas" aria-label="{t('Areas', 'Aree')}">{areas}</ul>
+        </div>
+        <div class="role__body">
+          <div>
+            <p class="hm-label">{t('What you do', 'Cosa fai')}</p>
+            {ul(r['attivita'][L], 'role__list')}
+          </div>
+          <div>
+            <p class="hm-label">{t('What you need', 'Cosa serve')}</p>
+            {ul(r['requisiti'][L], 'role__list role__list--req')}
+          </div>
+          <div class="role__foot">{next_html}{cta}</div>
+        </div>
+      </article>"""
+
+    roles_html = "".join(role(r) for r in R["ruoli"])
+
+    # the path: follow "poi" from the first entry role
+    path, cur = [], next((r for r in R["ruoli"] if r["livello"] == "entry"), None)
+    while cur and cur not in path:
+        path.append(cur)
+        cur = by_id.get(cur.get("poi") or "")
+    path_html = c.steps([(f'<a href="#role-{r["id"]}">{r["titolo"][L]}</a>', r["in_breve"][L]) for r in path],
+                        "pv-steps hm-steps--4")
+    specialists = [r for r in R["ruoli"] if r["livello"] == "specialist"]
+    spec_links = t(" and ", " e ").join(f'<a href="#role-{r["id"]}">{r["titolo"][L]}</a>' for r in specialists)
+
+    apply_lead = t(
+        'We do not publish job ads: we read every spontaneous application and get in touch when a role that fits you opens.',
+        'Non pubblichiamo annunci: leggiamo ogni candidatura spontanea e ti contattiamo quando si apre un ruolo adatto a te.')
 
     body = c.page_header(
         t('Careers', 'Lavora con noi'),
@@ -47,8 +93,9 @@ def render(c):
         t('We look for physicians, pharmacists, biologists and quality professionals who want to grow in drug safety.',
           'Cerchiamo medici, farmacisti, biologi e professionisti della qualità che vogliono crescere nella drug safety.'),
         toc=[('growth', t('How you grow here', 'Come cresci qui')),
-             ('profiles', t('The roles on our team', 'I ruoli del nostro team')),
-             ('apply', t('Send us your CV', 'Inviaci il tuo CV'))],
+             ('roles', t('The roles at MAC', 'I ruoli in MAC')),
+             ('path', t('The path', 'Il percorso')),
+             ('apply', t('Apply', 'Candidati'))],
     ) + f"""
 
   <!-- GROWTH: three numbered columns -->
@@ -60,29 +107,43 @@ def render(c):
     </div>
   </section>
 
-  <!-- PROFILES: the requirements on the left line, five roles on the split line -->
-  <section class="hm-section" id="profiles" aria-labelledby="profiles-title">
-    <div class="wrap hm-wrap hm-split">
-      <div>
-        <h2 class="hm-h2" id="profiles-title">{t('The roles on our team', 'I ruoli del nostro team')}</h2>
-        <p class="hm-intro">{t('For every role: a scientific or clinical degree, knowledge of EU/EEA pharmacovigilance legislation, MS Office and, for senior roles, good English.',
-                               'Per ogni ruolo: laurea scientifica o clinica, conoscenza della normativa UE/SEE di farmacovigilanza, MS Office e, per i ruoli senior, un buon inglese.')}</p>
+  <!-- ROLES: one row per role, what you do and what you need on the split line -->
+  <section class="hm-section" id="roles" aria-labelledby="roles-title">
+    <div class="wrap hm-wrap">
+      <div class="hm-split">
+        <h2 class="hm-h2" id="roles-title">{t('The roles at MAC', 'I ruoli in MAC')}</h2>
+        <div>
+          <p class="hm-lead">{t(
+              'Our roles cover the whole pharmacovigilance system: cases, literature, periodic reports, signals, medical assessment and quality. For each one: what you do, what you need and where it leads.',
+              'I nostri ruoli coprono tutto il sistema di farmacovigilanza: casi, letteratura, report periodici, segnali, valutazione medica e qualità. Per ognuno: cosa fai, cosa serve e dove porta.')}{draft}</p>
+          <p class="hm-note">{t('For every role: a scientific or clinical degree, knowledge of EU/EEA pharmacovigilance legislation and MS Office.',
+                                'Per ogni ruolo: laurea scientifica o clinica, conoscenza della normativa UE/SEE di farmacovigilanza e MS Office.')}</p>
+        </div>
       </div>
-      {prof}
+      <div class="roles">{roles_html}
+      </div>
+    </div>
+  </section>
+
+  <!-- PATH: the entry roles in order, the specialist roles beside them -->
+  <section class="hm-section hm-section--white hm-section--fit" id="path" aria-labelledby="path-title">
+    <div class="wrap hm-wrap">
+      <h2 class="hm-h2" id="path-title">{t('The path', 'Il percorso')}</h2>
+      {path_html}
+      <p class="hm-note path__spec">{t(f'Physicians and quality professionals with experience join as specialists: {spec_links}.',
+                                       f'Medici e professionisti della qualità con esperienza entrano come specialisti: {spec_links}.')}</p>
     </div>
   </section>
 
   <!-- APPLY: the page's one dark band -->
   <section class="hm-section hm-section--band hm-section--fit" id="apply" aria-labelledby="apply-title">
     <div class="wrap hm-wrap hm-split">
-      <h2 class="hm-h2" id="apply-title">{t('Send us your CV', 'Inviaci il tuo CV')}</h2>
+      <h2 class="hm-h2" id="apply-title">{t('Want to apply?', 'Vuoi candidarti?')}</h2>
       <div>
-        <p class="hm-lead">{t(
-            'There are no open positions at the moment. We read every application and get in touch when a suitable role opens.',
-            'Al momento non ci sono posizioni aperte. Leggiamo tutte le candidature e ti contattiamo quando si apre un ruolo adatto.')}</p>
-        <div class="hm-actions"><a href="mailto:recruiting@med-af-consulting.it" class="btn btn--primary btn--lg">recruiting@med-af-consulting.it {I['arrow']}</a></div>
-        <p class="hm-note">{t('Attach your CV as a PDF. We handle your data as described in the',
-                              'Allega il CV in PDF. Trattiamo i tuoi dati come descritto nell\'')}
+        <p class="hm-lead">{apply_lead}</p>
+        <div class="hm-actions"><a href="mailto:{jobs_mail}" class="btn btn--primary btn--lg">{jobs_mail} {I['arrow']}</a></div>
+        <p class="hm-note">{t('Attach your CV as a PDF and write the role in the subject line. We handle your data as described in the',
+                              'Allega il CV in PDF e scrivi il ruolo nell\'oggetto. Trattiamo i tuoi dati come descritto nell\'')}
           <a href="{c.url('privacy-candidates')}">{t('privacy notice for candidates', 'informativa privacy per i candidati')}</a>.</p>
       </div>
     </div>
@@ -92,7 +153,7 @@ def render(c):
 
     return {
         "title": t("Careers in pharmacovigilance · MAC", "Lavorare nella farmacovigilanza · MAC"),
-        "desc": t("Roles, training and how to apply to Medical Affairs Consulting, a pharmacovigilance team in Saronno, near Milan.",
-                  "Ruoli, formazione e come candidarsi a Medical Affairs Consulting, un team di farmacovigilanza a Saronno, vicino a Milano."),
+        "desc": t("Roles, training, career path and how to apply to Medical Affairs Consulting, a pharmacovigilance team in Saronno, near Milan.",
+                  "Ruoli, formazione, percorso di crescita e come candidarsi a Medical Affairs Consulting, un team di farmacovigilanza a Saronno, vicino a Milano."),
         "body": body,
     }
