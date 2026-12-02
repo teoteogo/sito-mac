@@ -1,6 +1,6 @@
 """Home — section 5.1 of the copy document."""
 
-TOOLS = ["SafetyDrugs®", "ARISg™", "EudraVigilance (EVWEB, EVDAS)", "XEVMPD", "MLM", "MedDRA", "WHODrug", "PubMed", "Embase"]
+TOOLS = ["SafetyDrugs®", "ARISg™", "EudraVigilance (EVWEB, EVDAS)", "XEVMPD", "MLM", "MedDRA", "WHODrug", "PubMed"]
 
 
 def render(c):
@@ -57,7 +57,7 @@ def render(c):
   </section>
 
   <!-- TWO PILLARS, with the systems and sources as the section's last row -->
-  <section class="hm-section hm-section--white" id="pillars" aria-labelledby="pillars-title">
+  <section class="hm-section hm-section--white hm-section--fit" id="pillars" aria-labelledby="pillars-title">
     <div class="wrap hm-wrap">
       <h2 class="hm-h2" id="pillars-title">{t('The full system, or the modules you need', 'Il sistema completo, o i moduli che vi servono')}</h2>
 
@@ -65,8 +65,8 @@ def render(c):
         <article class="hm-pillar hm-pillar--lead">
           <h3 class="hm-h3">{t('Pharmacovigilance', 'Farmacovigilanza')}</h3>
           <p>{t(
-              f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system. For others we run single modules: EU-QPPV and PSMF, case management, literature monitoring, aggregate reports, signal management, audits.',
-              f'Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza. Per altri gestiamo singoli moduli: EU-QPPV e PSMF, gestione dei casi, monitoraggio della letteratura, report aggregati, signal management, audit.')}</p>
+              f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system. For others we run single modules: EU-QPPV and PSMF, case management, literature monitoring, aggregate reports, signal management, QA PV supports.',
+              f'Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza. Per altri gestiamo singoli moduli: EU-QPPV e PSMF, gestione dei casi, monitoraggio della letteratura, report aggregati, signal management, supporto QA PV.')}</p>
           <a href="{c.url('pv')}" class="hm-link">{t('The PV System', 'Il sistema PV')} {I['arrow']}</a>
         </article>
 
@@ -104,14 +104,14 @@ def render(c):
         <li>
           <h3>{t('Medical assessment by physicians', 'Valutazione medica fatta da medici')}</h3>
           <p>{t(
-              'Cases that need medical judgement are assessed by a physician on our team.',
-              'I casi che richiedono un giudizio clinico sono valutati da un medico del nostro team.')}</p>
+              'Cases that need medical judgement are assessed by dedicated physicians on our team.',
+              'I casi che richiedono un giudizio clinico sono valutati da medici dedicati del nostro team.')}</p>
         </li>
         <li>
           <h3>{t('Your data, kept separate and protected', 'I vostri dati, separati e protetti')}</h3>
           <p>{t(
-              'Access to each client project is granted by role and project training, through VPN with multi-factor authentication. Safety databases are validated to GAMP 5.',
-              'L\'accesso a ogni progetto cliente è concesso per ruolo e formazione sul progetto, tramite VPN con autenticazione a più fattori. I database di sicurezza sono validati GAMP 5.')}</p>
+              'Access to each client project is granted by role and project training, through VPN with multi-factor authentication. Safety databases are validated.',
+              'L\'accesso a ogni progetto cliente è concesso per ruolo e formazione sul progetto, tramite VPN con autenticazione a più fattori. I database di sicurezza sono validati.')}</p>
         </li>
         <li>
           <h3>{t('A record you can check', 'Risultati verificabili')}</h3>
@@ -133,8 +133,8 @@ def render(c):
           <span class="hm-steps__n" aria-hidden="true">01</span>
           <h3>{t('People', 'Persone')}</h3>
           <p>{t(
-              f'{n.team} specialists: physicians, pharmacists, biologists, quality and IT professionals. Structured GVP training and a defined competency path. {n.retention}% of the team has been with us for more than a year.',
-              f'{n.team} specialisti: medici, farmacisti, biologi, professionisti della qualità e dell\'IT. Formazione GVP strutturata e un percorso di competenze definito. L\'{n.retention}% del team è con noi da oltre un anno.')}</p>
+              f'{n.team} specialists: physicians, pharmacists, biologists, quality and IT professionals. Structured GVP training, a defined competency path, and low turnover ensuring consistent client support.',
+              f'{n.team} specialisti: medici, farmacisti, biologi, professionisti della qualità e dell\'IT. Formazione GVP strutturata, un percorso di competenze definito e un basso turnover che garantisce continuità nel supporto ai clienti.')}</p>
         </li>
         <li>
           <span class="hm-steps__n" aria-hidden="true">02</span>
@@ -200,7 +200,7 @@ def render(c):
   </section>
 
   <!-- THE YEAR IN FIGURES, with the about preview as its second row -->
-  <section class="hm-section" id="figures" aria-labelledby="figures-title">
+  <section class="hm-section hm-section--fit" id="figures" aria-labelledby="figures-title">
     <div class="wrap hm-wrap">
       <h2 class="hm-h2" id="figures-title">{t(f'{n.year} in figures', f'Il {n.year} in numeri')}</h2>
       <ul class="hm-stats">
