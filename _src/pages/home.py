@@ -140,8 +140,8 @@ def render(c):
           <span class="hm-steps__n" aria-hidden="true">02</span>
           <h3>{t('Processes and project management', 'Processi e project management')}</h3>
           <p>{t(
-              'A documented procedure for every activity. Each client is run as a project: a dedicated team and a plan with every submission deadline. A live dashboard shows who owns each due date and how work is distributed. We hold regular alignment meetings, with you and within the team, daily or weekly according to a risk assessment.',
-              'Una procedura documentata per ogni attività. Ogni cliente è gestito come un progetto: un team dedicato e un piano con ogni scadenza di trasmissione. Un cruscotto in tempo reale mostra chi è responsabile di ogni termine e come è distribuito il lavoro. Facciamo riunioni regolari di allineamento, con voi e all\'interno del team, quotidiane o settimanali in base a una valutazione del rischio.')}</p>
+              'Every activity is governed by documented standard operating procedures (SOPs), but governance is tailored to each client. Each engagement is assigned to a dedicated team working to a shared plan of regulatory deadlines, with responsibilities and workloads monitored in real time on an operational dashboard. How often we align — within the team and with your contacts, daily or weekly — depends on the complexity of the workflows and on a risk assessment.',
+              'Ogni attività è regolata da procedure operative (SOP) documentate, ma la governance è costruita su misura per ciascun cliente. Affidiamo ogni incarico a un team dedicato che opera secondo un piano condiviso delle scadenze regolatorie, monitorando in tempo reale responsabilità e carichi di lavoro attraverso un cruscotto operativo. La frequenza degli allineamenti — interni e con i vostri referenti, su base quotidiana o settimanale — viene modulata in funzione della complessità dei flussi e della valutazione del rischio.')}</p>
         </li>
         <li>
           <span class="hm-steps__n" aria-hidden="true">03</span>
