@@ -1,0 +1,123 @@
+{
+  "_istruzioni": [
+    "Ruoli di farmacovigilanza in MAC: pagina Lavora con noi (#roles, #path). Letti da _src/build.py.",
+    "Le candidature (spontanee) arrivano a 'email', con il ruolo nell'oggetto.",
+    "\"bozza\" in cima al file: finché è true la sezione mostra il marcatore giallo (testi da confrontare con le job description).",
+    "\"livello\": entry | junior | senior | specialist. \"poi\": id del ruolo successivo nel percorso (vuoto per i ruoli specialistici)."
+  ],
+  "email": "recruiting@med-af-consulting.it",
+  "bozza": false,
+  "aree": {
+    "cases": {"en": "Case management", "it": "Gestione dei casi"},
+    "literature": {"en": "Literature monitoring", "it": "Monitoraggio della letteratura"},
+    "aggregate": {"en": "Aggregate reports", "it": "Report aggregati"},
+    "signals": {"en": "Signal management", "it": "Signal management"},
+    "medical": {"en": "Medical assessment", "it": "Valutazione medica"},
+    "quality": {"en": "Quality and audits", "it": "Qualità e audit"},
+    "project": {"en": "Client projects", "it": "Progetti cliente"}
+  },
+  "ruoli": [
+    {
+      "id": "stage",
+      "livello": "entry",
+      "titolo": {"en": "Internship", "it": "Stage"},
+      "in_breve": {"en": "Learn pharmacovigilance on real cases, next to a drug safety officer.",
+                   "it": "Impari la farmacovigilanza su casi reali, accanto a un drug safety officer."},
+      "attivita": {
+        "en": ["Shadow a drug safety officer on case intake and data entry", "Learn our SOPs and the GVP modules through a training plan", "Join the project team's alignment meetings"],
+        "it": ["Affianchi un drug safety officer nella ricezione e nell'inserimento dei casi", "Impari le SOP e i moduli GVP con un piano di formazione", "Partecipi alle riunioni di allineamento del team di progetto"]
+      },
+      "aree": ["cases", "literature"],
+      "requisiti": {
+        "en": ["Degree, or final year, in pharmacy, pharmaceutical chemistry or biology", "Interest in drug safety", "Written English"],
+        "it": ["Laurea, o ultimo anno, in farmacia, CTF o biologia", "Interesse per la sicurezza dei farmaci", "Inglese scritto"]
+      },
+      "poi": "dataentry"
+    },
+    {
+      "id": "dataentry",
+      "livello": "entry",
+      "titolo": {"en": "Data Entry Officer", "it": "Data Entry Officer"},
+      "in_breve": {"en": "Bring each case into the safety database, complete and checked against the source.",
+                   "it": "Porti ogni caso nel database di sicurezza, completo e verificato sulla fonte."},
+      "attivita": {
+        "en": ["Enter individual case safety reports (ICSRs) in SafetyDrugs® or ARISg™", "Code reactions and medicines with MedDRA and WHODrug", "Check every field against the original documents"],
+        "it": ["Inserisci gli ICSR in SafetyDrugs® o ARISg™", "Codifichi reazioni e farmaci con MedDRA e WHODrug", "Verifichi ogni campo sui documenti originali"]
+      },
+      "aree": ["cases"],
+      "requisiti": {
+        "en": ["Pharmacist or biologist", "Up to 6 months in pharmacovigilance or in processing ICSRs", "Knowledge of EU/EEA pharmacovigilance legislation, MS Office"],
+        "it": ["Farmacista o biologo", "Fino a 6 mesi in farmacovigilanza o nella gestione degli ICSR", "Conoscenza della normativa UE/SEE di farmacovigilanza, MS Office"]
+      },
+      "poi": "dso-jr"
+    },
+    {
+      "id": "dso-jr",
+      "livello": "junior",
+      "titolo": {"en": "Drug Safety Officer (junior)", "it": "Drug Safety Officer (junior)"},
+      "in_breve": {"en": "Run cases from intake to submission and screen the literature every week.",
+                   "it": "Gestisci i casi dalla ricezione alla trasmissione e controlli la letteratura ogni settimana."},
+      "attivita": {
+        "en": ["Process cases from intake to submission to EudraVigilance", "Run the weekly literature screening in PubMed, Embase and MLM", "Draft sections of aggregate reports with a senior colleague"],
+        "it": ["Gestisci i casi dalla ricezione alla trasmissione a EudraVigilance", "Esegui lo screening settimanale della letteratura su PubMed, Embase e MLM", "Scrivi sezioni dei report aggregati con un collega senior"]
+      },
+      "aree": ["cases", "literature", "aggregate"],
+      "requisiti": {
+        "en": ["Pharmacist or biologist", "6 months to 2 years in pharmacovigilance", "Knowledge of EU/EEA pharmacovigilance legislation, MS Office"],
+        "it": ["Farmacista o biologo", "Da 6 mesi a 2 anni in farmacovigilanza", "Conoscenza della normativa UE/SEE di farmacovigilanza, MS Office"]
+      },
+      "poi": "dso"
+    },
+    {
+      "id": "dso",
+      "livello": "senior",
+      "titolo": {"en": "Drug Safety Officer (senior)", "it": "Drug Safety Officer (senior)"},
+      "in_breve": {"en": "Own a client's operations, write the periodic reports and train the junior team.",
+                   "it": "Segui le attività di un cliente, scrivi i report periodici e formi i colleghi junior."},
+      "attivita": {
+        "en": ["Act as the operational lead for a client's project team", "Write PSURs in PBRER format and risk management plans", "Take part in signal detection and validation", "Train and review the work of junior colleagues"],
+        "it": ["Sei il riferimento operativo del team di progetto di un cliente", "Scrivi PSUR in formato PBRER e piani di gestione del rischio", "Partecipi alla rilevazione e alla validazione dei segnali", "Formi i colleghi junior e ne rivedi il lavoro"]
+      },
+      "aree": ["aggregate", "signals", "project"],
+      "requisiti": {
+        "en": ["Pharmacist or biologist", "2+ years in pharmacovigilance", "Good English"],
+        "it": ["Farmacista o biologo", "Almeno 2 anni in farmacovigilanza", "Buon inglese"]
+      },
+      "poi": ""
+    },
+    {
+      "id": "physician",
+      "livello": "specialist",
+      "titolo": {"en": "Medical Expert", "it": "Medical Expert"},
+      "in_breve": {"en": "Give the medical judgement on cases, signals and reports.",
+                   "it": "Dai il giudizio medico su casi, segnali e report."},
+      "attivita": {
+        "en": ["Assess seriousness, causality and expectedness of cases", "Provide the medical view in signal assessment", "Review the medical sections of aggregate reports"],
+        "it": ["Valuti gravità, nesso di causalità e prevedibilità dei casi", "Dai la valutazione medica nell'analisi dei segnali", "Rivedi le sezioni mediche dei report aggregati"]
+      },
+      "aree": ["medical", "signals", "aggregate"],
+      "requisiti": {
+        "en": ["Degree in medicine", "2+ years of medical activities in pharmacovigilance", "Good English"],
+        "it": ["Laurea in medicina", "Almeno 2 anni di attività mediche in farmacovigilanza", "Buon inglese"]
+      },
+      "poi": ""
+    },
+    {
+      "id": "qa",
+      "livello": "specialist",
+      "titolo": {"en": "Quality Assurance, pharmacovigilance", "it": "Quality Assurance di farmacovigilanza"},
+      "in_breve": {"en": "Keep the system inspection-ready: audits, deviations, corrective actions.",
+                   "it": "Tieni il sistema pronto per l'ispezione: audit, deviazioni, azioni correttive."},
+      "attivita": {
+        "en": ["Run internal audits of GVP compliance", "Manage deviations, CAPAs and change control", "Keep SOPs and training records up to date", "Prepare the evidence for client audits and inspections"],
+        "it": ["Conduci gli audit interni sulla conformità alle GVP", "Gestisci deviazioni, CAPA e change control", "Tieni aggiornate SOP e registrazioni della formazione", "Prepari le evidenze per gli audit dei clienti e le ispezioni"]
+      },
+      "aree": ["quality", "project"],
+      "requisiti": {
+        "en": ["5+ years in pharmacovigilance QA", "Excellent knowledge of EU/EEA pharmacovigilance legislation", "Good English"],
+        "it": ["Almeno 5 anni in QA di farmacovigilanza", "Ottima conoscenza della normativa UE/SEE di farmacovigilanza", "Buon inglese"]
+      },
+      "poi": ""
+    }
+  ]
+}
