@@ -52,8 +52,8 @@ def render(c):
         (t('Controlled access', 'Accesso controllato'),
          t('VPN with multi-factor authentication.', 'VPN con autenticazione a più fattori.')),
         (t('Validated systems', 'Sistemi validati'),
-         t('Safety databases validated to GAMP 5 under a documented IT validation procedure.',
-           'Database di sicurezza validati GAMP 5 con una procedura documentata di validazione IT.')),
+         t('Safety databases validated under a documented IT validation procedure.',
+           'Database di sicurezza validati con una procedura documentata di validazione IT.')),
         (t('Continuity', 'Continuità'),
          t('Automatic backups, a disaster recovery plan and on-call cover around the clock.',
            'Backup automatici, piano di disaster recovery e reperibilità 24 ore su 24.')),
@@ -66,7 +66,7 @@ def render(c):
         t('EU good pharmacovigilance practices (GVP)', 'Good pharmacovigilance practices (GVP) dell\'UE'),
         t('Implementing Regulation (EU) No 520/2012 as amended by Regulation (EU) 2025/1466',
           'Reg. di esecuzione (UE) n. 520/2012 come modificato dal Reg. (UE) 2025/1466'),
-        'ICH E2B(R3)', 'GAMP 5', 'GDPR',
+        'ICH E2B(R3)', 'GDPR',
     ]
 
     ethics = [

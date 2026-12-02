@@ -153,7 +153,7 @@ def render(c):
 
     return {
         "title": t("Careers in pharmacovigilance · MAC", "Lavorare nella farmacovigilanza · MAC"),
-        "desc": t("Roles, training, career path and how to apply to Medical Affairs Consulting, a pharmacovigilance team in Saronno, near Milan.",
-                  "Ruoli, formazione, percorso di crescita e come candidarsi a Medical Affairs Consulting, un team di farmacovigilanza a Saronno, vicino a Milano."),
+        "desc": t("Roles, training, career path and how to apply to Medical Affairs Consulting, a pharmacovigilance team based in Italy.",
+                  "Ruoli, formazione, percorso di crescita e come candidarsi a Medical Affairs Consulting, un team di farmacovigilanza con sede in Italia."),
         "body": body,
     }

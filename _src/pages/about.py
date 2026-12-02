@@ -14,7 +14,6 @@ def render(c):
 
     figures = [
         (n.team, t('specialists', 'specialisti')),
-        (f'{n.retention}%', t('with us for more than a year', 'con noi da oltre un anno')),
         (f'+{n.growth}%', t('team growth between 2024 and 2026', 'crescita del team tra 2024 e 2026')),
         (f'{n.client_years}+', t('years with our key clients', 'anni con i clienti principali')),
     ]
@@ -23,8 +22,8 @@ def render(c):
     body = c.page_header(
         t('About', 'Chi siamo'),
         t('A medical and scientific team, in pharmacovigilance since 2001', 'Un team medico-scientifico, nella farmacovigilanza dal 2001'),
-        t(f'{n.word("team", cap=True)} specialists in Saronno, near Milan, working for marketing authorisation holders in Italy, Germany and Spain.',
-          f'{n.word("team", cap=True)} specialisti a Saronno, vicino a Milano, al lavoro per titolari AIC in Italia, Germania e Spagna.'),
+        t(f'{n.word("team", cap=True)} specialists working for marketing authorisation holders in Italy, Germany and Spain.',
+          f'{n.word("team", cap=True)} specialisti al lavoro per titolari AIC in Italia, Germania e Spagna.'),
         toc=[('history', t('Where we come from', 'Da dove veniamo')), ('team', t('The team', 'Il team'))],
     ) + f"""
 
@@ -58,7 +57,7 @@ def render(c):
         </div>
         {roles_html}
       </div>
-      <ul class="hm-stats hm-row2">{fig_html}
+      <ul class="hm-stats hm-stats--3 hm-row2">{fig_html}
       </ul>
     </div>
   </section>
@@ -67,7 +66,7 @@ def render(c):
 
     return {
         "title": t("A pharmacovigilance team in Italy since 2001 · MAC", "Un team di farmacovigilanza in Italia dal 2001 · MAC"),
-        "desc": t(f"MAC is a medical and scientific team of {n.team} specialists in Saronno, near Milan, working in pharmacovigilance and Medical Affairs since 2001.",
-                  f"MAC è un team medico-scientifico di {n.team} specialisti a Saronno, vicino a Milano, attivo nella farmacovigilanza e nel Medical Affairs dal 2001."),
+        "desc": t(f"MAC is a medical and scientific team of {n.team} specialists working in pharmacovigilance and Medical Affairs since 2001.",
+                  f"MAC è un team medico-scientifico di {n.team} specialisti attivo nella farmacovigilanza e nel Medical Affairs dal 2001."),
         "body": body,
     }

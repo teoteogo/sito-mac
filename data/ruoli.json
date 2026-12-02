@@ -58,8 +58,8 @@
       "in_breve": {"en": "Run cases from intake to submission and screen the literature every week.",
                    "it": "Gestisci i casi dalla ricezione alla trasmissione e controlli la letteratura ogni settimana."},
       "attivita": {
-        "en": ["Process cases from intake to submission to EudraVigilance", "Run the weekly literature screening in PubMed, Embase and MLM", "Draft sections of aggregate reports with a senior colleague"],
-        "it": ["Gestisci i casi dalla ricezione alla trasmissione a EudraVigilance", "Esegui lo screening settimanale della letteratura su PubMed, Embase e MLM", "Scrivi sezioni dei report aggregati con un collega senior"]
+        "en": ["Process cases from intake to submission to EudraVigilance", "Run the weekly literature screening in PubMed and MLM", "Draft sections of aggregate reports with a senior colleague"],
+        "it": ["Gestisci i casi dalla ricezione alla trasmissione a EudraVigilance", "Esegui lo screening settimanale della letteratura su PubMed e MLM", "Scrivi sezioni dei report aggregati con un collega senior"]
       },
       "aree": ["cases", "literature", "aggregate"],
       "requisiti": {
