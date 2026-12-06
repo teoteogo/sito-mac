@@ -8,7 +8,7 @@ def render(c):
         (t('EU-QPPV and PSMF', 'EU-QPPV e PSMF'),
          t('Qualified person responsible for pharmacovigilance (EU-QPPV) and deputy; writing and maintenance of the pharmacovigilance system master file (PSMF).',
            'Persona qualificata e deputy, redazione e manutenzione del PSMF.')),
-        (t('Case management', 'Gestione dei casi'),
+        (t('Case processing', 'Gestione dei casi'),
          t('Individual case safety reports (ICSRs) from intake to EudraVigilance submission, in SafetyDrugs® or ARISg™, E2B(R3). Submission to EMA and MHRA.',
            'ICSR dalla ricezione alla trasmissione a EudraVigilance, in SafetyDrugs® o ARISg™, E2B(R3). Trasmissione a EMA e MHRA.')),
         (t('Medical assessment', 'Valutazione medica'),
@@ -126,7 +126,7 @@ def render(c):
     return {
         "title": t("Pharmacovigilance modules and Medical Affairs services · MAC",
                    "Moduli di farmacovigilanza e servizi di Medical Affairs · MAC"),
-        "desc": t("Pharmacovigilance modules you can contract one by one — EU-QPPV and PSMF, case management, literature, aggregate reports, signals, audits — and Medical Affairs services.",
+        "desc": t("Pharmacovigilance modules you can contract one by one — EU-QPPV and PSMF, case processing, literature, aggregate reports, signals, audits — and Medical Affairs services.",
                   "Moduli di farmacovigilanza affidabili singolarmente — EU-QPPV e PSMF, gestione dei casi, letteratura, report aggregati, segnali, audit — e servizi di Medical Affairs."),
         "body": body,
     }

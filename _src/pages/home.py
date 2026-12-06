@@ -65,7 +65,7 @@ def render(c):
         <article class="hm-pillar hm-pillar--lead">
           <h3 class="hm-h3">{t('Pharmacovigilance', 'Farmacovigilanza')}</h3>
           <p>{t(
-              f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system. For others we run single modules: EU-QPPV and PSMF, case management, literature monitoring, aggregate reports, signal management, QA PV supports.',
+              f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system. For others we run single modules: EU-QPPV and PSMF, case processing, literature monitoring, aggregate reports, signal management, QA PV supports.',
               f'Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza. Per altri gestiamo singoli moduli: EU-QPPV e PSMF, gestione dei casi, monitoraggio della letteratura, report aggregati, signal management, supporto QA PV.')}</p>
           <a href="{c.url('pv')}" class="hm-link">{t('The PV System', 'Il sistema PV')} {I['arrow']}</a>
         </article>
@@ -236,7 +236,7 @@ def render(c):
     return {
         "title": t("Outsourced pharmacovigilance system and Medical Affairs · MAC",
                    "Sistema di farmacovigilanza in outsourcing e Medical Affairs · MAC"),
-        "desc": t(f"EU-QPPV, PSMF, case management, aggregate reports and signal management in one GVP system. {n.mah} marketing authorisation holders, {n.cases}+ cases a year. Since 2001.",
+        "desc": t(f"EU-QPPV, PSMF, case processing, aggregate reports and signal management in one GVP system. {n.mah} marketing authorisation holders, {n.cases}+ cases a year. Since 2001.",
                   f"EU-QPPV, PSMF, gestione dei casi, report aggregati e signal management in un unico sistema GVP. {n.mah} titolari AIC, {n.cases}+ casi l'anno. Dal 2001."),
         "jsonld": {
             "@context": "https://schema.org",

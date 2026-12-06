@@ -239,7 +239,14 @@ class Ctx:
 def head(c, page):
     t = c.t
     robots = page.get("robots")
+    # Browser tab = page name (as in the menu); the longer descriptive title stays for social shares.
     og_title = page.get("og_title", page["title"])
+    names = {k: (en, it) for k, en, it in MENU}
+    names.update(contact=("Contact", "Contatti"), faq=("FAQ", "FAQ"))
+    if c.key in names:
+        tab_title = f"{t(*names[c.key])} · Medical Affairs Consulting"
+    else:
+        tab_title = page["title"].replace(" · MAC", " · Medical Affairs Consulting")
     links = [
         f'<link rel="canonical" href="{c.abs()}">',
         f'<link rel="alternate" hreflang="en" href="{c.abs(lang="en")}">',
@@ -255,7 +262,7 @@ def head(c, page):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{page['title']}</title>
+  <title>{tab_title}</title>
   <meta name="description" content="{page['desc']}">{f'''
   <meta name="robots" content="{robots}">''' if robots else ''}
   {chr(10).join('  ' + l for l in links).strip()}

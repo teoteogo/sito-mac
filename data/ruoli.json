@@ -8,7 +8,7 @@
   "email": "recruiting@med-af-consulting.it",
   "bozza": false,
   "aree": {
-    "cases": {"en": "Case management", "it": "Gestione dei casi"},
+    "cases": {"en": "Case processing", "it": "Gestione dei casi"},
     "literature": {"en": "Literature monitoring", "it": "Monitoraggio della letteratura"},
     "aggregate": {"en": "Aggregate reports", "it": "Report aggregati"},
     "signals": {"en": "Signal management", "it": "Signal management"},

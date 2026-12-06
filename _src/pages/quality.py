@@ -13,7 +13,7 @@ def render(c):
 
     qms = points([
         (t('Written procedures', 'Procedure scritte'),
-         t('Standard operating procedures (SOPs) cover case management, literature monitoring, aggregate reports, signal management, vendor management, internal audits and corrective actions.',
+         t('Standard operating procedures (SOPs) cover case processing, literature monitoring, aggregate reports, signal management, vendor management, internal audits and corrective actions.',
            'Le SOP coprono gestione dei casi, monitoraggio della letteratura, report aggregati, signal management, gestione dei fornitori, audit interni e azioni correttive.')),
         (t('Checks against the source', 'Controlli sulla fonte'),
          t('Data entry is verified against the original documents, and the source of every case stays accessible.',
