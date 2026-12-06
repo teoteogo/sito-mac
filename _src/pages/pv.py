@@ -204,8 +204,8 @@ def render(c):
     </div>"""
 
     return {
-        "title": t("Full pharmacovigilance outsourcing: EU-QPPV, PSMF, transition · MAC",
-                   "Outsourcing completo della farmacovigilanza: EU-QPPV, PSMF, transizione · MAC"),
+        "title": t("Full pharmacovigilance outsourcing: EU-QPPV, PSMF | MAC",
+                   "Farmacovigilanza in outsourcing completo: QPPV e PSMF | MAC"),
         "desc": t("What full pharmacovigilance outsourcing covers: EU-QPPV and PSMF, cases, literature, aggregate reports, signals, product data, governance and a documented transition plan.",
                   "Cosa copre l'outsourcing completo della farmacovigilanza: EU-QPPV e PSMF, casi, letteratura, report aggregati, segnali, dati di prodotto, governance e un piano di transizione documentato."),
         "body": body,

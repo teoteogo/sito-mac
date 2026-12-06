@@ -65,7 +65,7 @@ def render(c):
        t('Arrange a call', 'Fissiamo una call'))}"""
 
     return {
-        "title": t("A pharmacovigilance team in Italy since 2001 · MAC", "Un team di farmacovigilanza in Italia dal 2001 · MAC"),
+        "title": t("Pharmacovigilance team in Italy since 2001 | MAC", "Team di farmacovigilanza in Italia dal 2001 | MAC"),
         "desc": t(f"MAC is a medical and scientific team of {n.team} specialists working in pharmacovigilance and Medical Affairs since 2001.",
                   f"MAC è un team medico-scientifico di {n.team} specialisti attivo nella farmacovigilanza e nel Medical Affairs dal 2001."),
         "body": body,

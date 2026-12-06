@@ -49,7 +49,7 @@ def render(c):
 
     body = c.page_header(
         'FAQ',
-        t('Frequently asked questions', 'Domande frequenti'),
+        t('Pharmacovigilance outsourcing: frequently asked questions', 'Outsourcing della farmacovigilanza: domande frequenti'),
         t('Short answers on outsourcing pharmacovigilance to MAC. If yours is not here, write to us.',
           'Risposte brevi su come esternalizzare la farmacovigilanza a MAC. Se la vostra domanda non c\'è, scriveteci.'),
     ) + f"""
@@ -67,8 +67,8 @@ def render(c):
        t('We reply within one working day.', 'Rispondiamo entro un giorno lavorativo.'))}"""
 
     return {
-        "title": t("Pharmacovigilance outsourcing: frequently asked questions · MAC",
-                   "Outsourcing della farmacovigilanza: domande frequenti · MAC"),
+        "title": t("Pharmacovigilance outsourcing FAQ | MAC",
+                   "Outsourcing farmacovigilanza: domande frequenti | MAC"),
         "desc": t("Who stays responsible, submission deadlines, day zero, transition, data location and Regulation (EU) 2025/1466: answers for marketing authorisation holders.",
                   "Chi resta responsabile, scadenze di trasmissione, giorno zero, transizione, sede dei dati e Reg. (UE) 2025/1466: risposte per i titolari AIC."),
         "jsonld": jsonld,

@@ -50,8 +50,8 @@ def render(c):
        t('Follow MAC on LinkedIn', 'Seguite MAC su LinkedIn'), href=build.LINKEDIN)}"""
 
     return {
-        "title": t("Insights: PV Glossary, Regulatory Update, Quality · MAC",
-                   "Approfondimenti: PV Glossary, Regulatory Update, Quality · MAC"),
+        "title": t("Pharmacovigilance insights and regulatory updates | MAC",
+                   "Farmacovigilanza: approfondimenti e novità normative | MAC"),
         "desc": t("Articles by the MAC team on pharmacovigilance terms, regulatory changes and quality in drug safety.",
                   "Articoli del team MAC su termini di farmacovigilanza, novità normative e qualità nella drug safety."),
         "scripts": ["js/blog.js"],

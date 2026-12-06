@@ -71,7 +71,7 @@ def render(c):
 
     body = c.page_header(
         t('Services', 'Servizi'),
-        t('Take the whole system, or one module', 'L\'intero sistema, o un solo modulo'),
+        t('Pharmacovigilance services: the whole system, or one module', 'Servizi di farmacovigilanza: l\'intero sistema, o un solo modulo'),
         t('Each pharmacovigilance module below can be contracted on its own and connects to your existing system. Medical Affairs services are available alongside or separately.',
           'Ogni modulo di farmacovigilanza può essere affidato singolarmente e si collega al vostro sistema esistente. I servizi di Medical Affairs sono disponibili insieme o separatamente.'),
         toc=[('pv-modules', t('Pharmacovigilance modules', 'Moduli di farmacovigilanza')),
@@ -124,8 +124,8 @@ def render(c):
        t('Tell us what you have in place today.', 'Diteci cosa avete oggi.'))}"""
 
     return {
-        "title": t("Pharmacovigilance modules and Medical Affairs services · MAC",
-                   "Moduli di farmacovigilanza e servizi di Medical Affairs · MAC"),
+        "title": t("Pharmacovigilance services: cases, PSUR, signals | MAC",
+                   "Servizi di farmacovigilanza: casi, PSUR, segnali | MAC"),
         "desc": t("Pharmacovigilance modules you can contract one by one — EU-QPPV and PSMF, case processing, literature, aggregate reports, signals, audits — and Medical Affairs services.",
                   "Moduli di farmacovigilanza affidabili singolarmente — EU-QPPV e PSMF, gestione dei casi, letteratura, report aggregati, segnali, audit — e servizi di Medical Affairs."),
         "body": body,

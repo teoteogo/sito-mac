@@ -234,8 +234,8 @@ def render(c):
     </div>"""
 
     return {
-        "title": t("Outsourced pharmacovigilance system and Medical Affairs · MAC",
-                   "Sistema di farmacovigilanza in outsourcing e Medical Affairs · MAC"),
+        "title": t("Pharmacovigilance outsourcing | Medical Affairs Consulting",
+                   "Outsourcing farmacovigilanza | Medical Affairs Consulting"),
         "desc": t(f"EU-QPPV, PSMF, case processing, aggregate reports and signal management in one GVP system. {n.mah} marketing authorisation holders, {n.cases}+ cases a year. Since 2001.",
                   f"EU-QPPV, PSMF, gestione dei casi, report aggregati e signal management in un unico sistema GVP. {n.mah} titolari AIC, {n.cases}+ casi l'anno. Dal 2001."),
         "jsonld": {

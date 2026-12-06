@@ -154,7 +154,7 @@ def render(c):
        t('Ask for our quality documentation.', 'Chiedete la nostra documentazione di qualità.'))}"""
 
     return {
-        "title": t("GVP quality system and data protection · MAC", "Sistema qualità GVP e protezione dei dati · MAC"),
+        "title": t("GVP quality system and data protection | MAC", "Sistema qualità GVP e protezione dei dati | MAC"),
         "desc": t("How MAC's quality system works: written procedures, source checks, internal audits, deviations closed with CAPA, validated databases and protection of patient data.",
                   "Come funziona il sistema qualità di MAC: procedure scritte, controlli sulla fonte, audit interni, deviazioni chiuse con CAPA, database validati e protezione dei dati dei pazienti."),
         "body": body,

@@ -59,7 +59,7 @@ def render(c):
   </section>"""
 
     return {
-        "title": t("Contact the pharmacovigilance team · MAC", "Contattate il team di farmacovigilanza · MAC"),
+        "title": t("Contact our pharmacovigilance team | MAC", "Contatti: team di farmacovigilanza | MAC"),
         "desc": t("Tell us which products, countries and case volumes you need to cover. We reply within one working day.",
                   "Diteci quali prodotti, paesi e volumi di casi dovete coprire. Rispondiamo entro un giorno lavorativo."),
         "body": body,
