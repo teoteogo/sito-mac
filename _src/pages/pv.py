@@ -79,8 +79,8 @@ def render(c):
                                            'Un sistema di farmacovigilanza completo, <span class="text-primary">gestito per voi</span>')}</h1>
       <div class="hm-hero__row">
         <p class="hm-lead">{t(
-            f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system.',
-            f'Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza.')}</p>
+            'We take on the entire pharmacovigilance system of the marketing authorisation holder.',
+            'Ci facciamo carico dell\'intero sistema di farmacovigilanza del titolare AIC.')}</p>
         <p class="hm-proof">{t(
             'Legal responsibility stays with the marketing authorisation holder (MAH), as the law requires. Who does what is written into the contract and the pharmacovigilance system master file (PSMF).',
             'La responsabilità legale resta del titolare AIC, come prevede la normativa. Chi fa cosa è scritto nel contratto e nel PSMF.')}</p>

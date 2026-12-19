@@ -87,8 +87,8 @@ def render(c):
       <div class="hm-feature">
         <h3 class="hm-h3">{t('The full system', 'Il sistema completo')}</h3>
         <div>
-          <p>{t(f'All the modules below as one pharmacovigilance system, as we run it today for {n.word("full_systems")} marketing authorisation holders (MAHs).',
-                f'Tutti i moduli qui sotto come un unico sistema di farmacovigilanza, come lo gestiamo oggi per {n.word("full_systems")} titolari AIC.')}</p>
+          <p>{t('All the modules below as one pharmacovigilance system, as we already run it for marketing authorisation holders (MAHs).',
+                'Tutti i moduli qui sotto come un unico sistema di farmacovigilanza, come già lo gestiamo per altri titolari AIC.')}</p>
           <a href="{c.url('pv')}" class="hm-link">{t('The PV System', 'Il sistema PV')} {I['arrow']}</a>
         </div>
       </div>

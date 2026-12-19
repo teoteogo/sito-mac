@@ -77,7 +77,10 @@ SAE non si notificano all'autorità; il QPPV lo nomina il titolare, MAC mette a 
 - Numeri di sintesi con il “+” (15,000+, 50+, 100+), non “~”.
 - Sicurezza dei dati: non si parla di “un ambiente per cliente”; l'accesso ai progetti è per ruolo
   e formazione sul progetto, con autorizzazioni mappate. Niente riquadri “Patient data” e “Masking”.
-- Numeri verificati sulla company presentation 2026, tranne `full_systems` (ancora bozza).
+- Numeri verificati sulla company presentation 2026.
+- **Dimensione riservata (19 dicembre 2026):** il sito non dice quanti clienti abbiamo. Niente numero
+  di titolari AIC (12), di sponsor (2), di sistemi completi (3), niente “5 dei primi 10” e niente
+  schema clienti per paese: si dice “titolari AIC” e “alcuni titolari AIC”. Questi dati solo a voce.
 
 ## Materiali di riferimento
 

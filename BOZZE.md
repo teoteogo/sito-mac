@@ -11,4 +11,3 @@ rilancia il build. `python3 _src/build.py --release` fallisce finché resta anch
 ## Numeri
 
 - [x] Valori di `data/numeri.json` verificati sulla company presentation 2026.
-- [ ] `full_systems` (titolari AIC con sistema completo) non compare nella presentazione: da confermare.

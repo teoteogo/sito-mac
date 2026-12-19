@@ -23,8 +23,8 @@ def render(c):
     body = c.page_header(
         t('About', 'Chi siamo'),
         t('A medical and scientific team, in pharmacovigilance since 2001', 'Un team medico-scientifico, nella farmacovigilanza dal 2001'),
-        t(f'{n.word("team", cap=True)} specialists in Saronno, near Milan, working for marketing authorisation holders in Italy, Germany and Spain.',
-          f'{n.word("team", cap=True)} specialisti a Saronno, vicino a Milano, al lavoro per titolari AIC in Italia, Germania e Spagna.'),
+        t(f'{n.word("team", cap=True)} specialists in Saronno, near Milan, working for marketing authorisation holders and clinical trial sponsors.',
+          f'{n.word("team", cap=True)} specialisti a Saronno, vicino a Milano, al lavoro per titolari AIC e sponsor di sperimentazioni cliniche.'),
         toc=[('history', t('Where we come from', 'Da dove veniamo')), ('team', t('The team', 'Il team'))],
     ) + f"""
 

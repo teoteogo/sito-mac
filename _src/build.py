@@ -103,8 +103,8 @@ ICON = {
 }
 
 WORDS = {
-    "en": {3: "three", 27: "twenty-seven"},
-    "it": {3: "tre", 27: "ventisette"},
+    "en": {27: "twenty-seven"},
+    "it": {27: "ventisette"},
 }
 
 
@@ -530,8 +530,7 @@ def drafts_report(report, footer_notes):
             out += ["", f"## {labels[key]} (`{FILES[key]['en']}` · `it/{FILES[key]['it']}`)", ""]
             out += [f"- [ ] {n}" for n in notes]
     out += ["", "## Numeri", "",
-            "- [x] Valori di `data/numeri.json` verificati sulla company presentation 2026.",
-            "- [ ] `full_systems` (titolari AIC con sistema completo) non compare nella presentazione: da confermare.", ""]
+            "- [x] Valori di `data/numeri.json` verificati sulla company presentation 2026.", ""]
     return "\n".join(out)
 
 

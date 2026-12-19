@@ -7,8 +7,8 @@ def render(c):
 
     qa = [
         (t('Can you run our whole PV system?', 'Potete gestire l\'intero sistema PV?'),
-         t(f'Yes. For {n.word("full_systems")} marketing authorisation holders (MAHs) we are the entire pharmacovigilance (PV) system: QPPV, PSMF, database, cases, reports and signals. You can also contract single modules.',
-           f'Sì. Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza (PV): QPPV, PSMF, database, casi, report e segnali. Potete anche affidarci singoli moduli.')),
+         t('Yes. For some marketing authorisation holders (MAHs) we are already the entire pharmacovigilance (PV) system: QPPV, PSMF, database, cases, reports and signals. You can also contract single modules.',
+           'Sì. Per alcuni titolari AIC siamo già l\'intero sistema di farmacovigilanza (PV): QPPV, PSMF, database, casi, report e segnali. Potete anche affidarci singoli moduli.')),
         (t('Who stays responsible?', 'Chi resta responsabile?'),
          t('The marketing authorisation holder. Outsourcing transfers tasks, not legal responsibility. The contract and the pharmacovigilance system master file (PSMF) define who does what.',
            'Il titolare AIC. L\'outsourcing trasferisce le attività, non la responsabilità legale. Contratto e PSMF definiscono chi fa cosa.')),
