@@ -6,8 +6,8 @@ def render(c):
 
     rows = [
         (t('A qualified person, resident and operating in the EU/EEA.', 'Una persona qualificata che risiede e opera in UE/SEE.'),
-         t(f'We provide the EU-QPPV and a deputy, for marketing authorisation holders in Italy, Germany and Switzerland, and the local pharmacovigilance contact for Italy.',
-           f'Mettiamo a disposizione EU-QPPV e deputy, per titolari AIC in Italia, Germania e Svizzera, e il referente locale di farmacovigilanza per l\'Italia.')),
+         t(f'We provide the EU-QPPV and a deputy, for marketing authorisation holders, and the local pharmacovigilance contact for Italy.',
+           f'Mettiamo a disposizione EU-QPPV e deputy, per i titolari AIC, e il referente locale di farmacovigilanza per l\'Italia.')),
         (t('A PSMF that describes the system as it is.', 'Un PSMF che descrive il sistema com\'è.'),
          t('We write it, keep it current and record deviations in it.',
            'Lo redigiamo, lo teniamo aggiornato e vi registriamo le deviazioni.')),
