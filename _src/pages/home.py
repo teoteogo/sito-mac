@@ -194,20 +194,73 @@ def render(c):
                    "Outsourcing farmacovigilanza | Medical Affairs Consulting"),
         "desc": t(f"EU-QPPV, PSMF, case processing, aggregate reports and signal management in one GVP system. {n.cases}+ cases a year. Since 2001.",
                   f"EU-QPPV, PSMF, gestione dei casi, report aggregati e signal management in un unico sistema GVP. {n.cases}+ casi l'anno. Dal 2001."),
+        # Structured data: who MAC is and what it offers, so Google and AI assistants
+        # describe the company from the site and not from older third-party text.
+        # No client counts or team size here (owner decision, 19 Dec 2026).
         "jsonld": {
             "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "name": "Medical Affairs Consulting S.r.l.",
-            "alternateName": "MAC",
-            "url": c.abs(),
-            "logo": "https://www.med-af-consulting.com/img/mac-logo.png",
-            "foundingDate": "2001",
-            "email": "contactus@med-af-consulting.it",
-            "vatID": "IT04027560129",
-            "address": {"@type": "PostalAddress", "streetAddress": "Corso Italia 39", "postalCode": "21047",
-                        "addressLocality": "Saronno", "addressRegion": "VA", "addressCountry": "IT"},
-            "sameAs": ["https://www.linkedin.com/company/med-af-consulting"],
-            "knowsAbout": ["Pharmacovigilance", "Medical Affairs"],
+            "@graph": [
+                {
+                    "@type": "ProfessionalService",
+                    "@id": "https://www.med-af-consulting.com/#organization",
+                    "name": "Medical Affairs Consulting S.r.l.",
+                    "alternateName": ["MAC", "Medical Affairs Consulting"],
+                    "description": t(
+                        "Medical Affairs Consulting (MAC) is an Italian pharmacovigilance outsourcing provider, active since 2001. "
+                        "We run the whole pharmacovigilance system for marketing authorisation holders, or single modules: "
+                        "EU-QPPV and PSMF, case processing, literature monitoring, aggregate reports, signal management and audits.",
+                        "Medical Affairs Consulting (MAC) è un provider italiano di farmacovigilanza in outsourcing, attivo dal 2001. "
+                        "Gestiamo l'intero sistema di farmacovigilanza per i titolari AIC, oppure singoli moduli: "
+                        "EU-QPPV e PSMF, gestione dei casi, monitoraggio della letteratura, report aggregati, signal management e audit."),
+                    "url": c.abs(),
+                    "logo": "https://www.med-af-consulting.com/img/mac-logo.png",
+                    "image": "https://www.med-af-consulting.com/img/og-image.jpg",
+                    "foundingDate": "2001",
+                    "founder": {"@type": "Person", "name": "Stefano Franchini"},
+                    "email": "contactus@med-af-consulting.it",
+                    "vatID": "IT04027560129",
+                    "address": {"@type": "PostalAddress", "streetAddress": "Corso Italia 39", "postalCode": "21047",
+                                "addressLocality": "Saronno", "addressRegion": "VA", "addressCountry": "IT"},
+                    "areaServed": [{"@type": "Country", "name": "Italy"},
+                                   {"@type": "Place", "name": "European Union"}],
+                    "sameAs": ["https://www.linkedin.com/company/med-af-consulting",
+                               "https://www.instagram.com/medafconsulting/"],
+                    "knowsAbout": ["Pharmacovigilance", "Pharmacovigilance outsourcing", "EU-QPPV",
+                                   "Pharmacovigilance system master file (PSMF)",
+                                   "Individual case safety reports (ICSR)", "Literature monitoring",
+                                   "PSUR", "PBRER", "Signal management", "Risk management plan",
+                                   "Good pharmacovigilance practices (GVP)", "EudraVigilance", "Medical Affairs",
+                                   "Medical information"],
+                    "hasOfferCatalog": {
+                        "@type": "OfferCatalog",
+                        "name": t("Pharmacovigilance services", "Servizi di farmacovigilanza"),
+                        "itemListElement": [
+                            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": name,
+                                                               "url": c.abs("services")}}
+                            for name in [
+                                t("Full pharmacovigilance system outsourcing", "Sistema di farmacovigilanza completo in outsourcing"),
+                                t("EU-QPPV and PSMF", "EU-QPPV e PSMF"),
+                                t("Case processing", "Gestione dei casi"),
+                                t("Medical assessment", "Valutazione medica"),
+                                t("Literature monitoring", "Monitoraggio della letteratura"),
+                                t("Aggregate reports (PSUR in PBRER format)", "Report aggregati (PSUR in formato PBRER)"),
+                                t("Signal management", "Signal management"),
+                                t("Clinical trial safety", "Sicurezza nelle sperimentazioni"),
+                                t("Audits and gap assessments", "Audit e gap assessment"),
+                                t("Medical information", "Informazione medica"),
+                            ]
+                        ],
+                    },
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": "https://www.med-af-consulting.com/#website",
+                    "url": "https://www.med-af-consulting.com/",
+                    "name": "Medical Affairs Consulting",
+                    "inLanguage": ["en", "it"],
+                    "publisher": {"@id": "https://www.med-af-consulting.com/#organization"},
+                },
+            ],
         },
         "body": body,
         "close": close,

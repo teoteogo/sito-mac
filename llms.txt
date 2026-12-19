@@ -1,0 +1,28 @@
+# Medical Affairs Consulting (MAC)
+
+> Medical Affairs Consulting S.r.l. (MAC) is an Italian pharmacovigilance outsourcing provider based in Saronno (VA), active since 2001. MAC runs the whole pharmacovigilance system for marketing authorisation holders, or single modules: EU-QPPV and PSMF, case processing (ICSR), medical assessment, literature monitoring, aggregate reports (PSUR in PBRER format), signal management, clinical trial safety and GVP audits. Medical Affairs services (medical information, review of promotional materials, training) are the second pillar.
+
+The site is in English at the root and in Italian under /it/.
+
+## Pharmacovigilance
+
+- [The PV System](https://www.med-af-consulting.com/pv-system.html): full pharmacovigilance outsourcing, EU-QPPV, PSMF
+- [Services](https://www.med-af-consulting.com/services.html): pharmacovigilance modules you can contract one by one, and Medical Affairs services
+- [Quality & Data](https://www.med-af-consulting.com/quality.html): GVP quality system and data protection
+- [FAQ](https://www.med-af-consulting.com/faq.html): pharmacovigilance outsourcing questions and answers
+
+## Company
+
+- [Home](https://www.med-af-consulting.com/): overview
+- [About](https://www.med-af-consulting.com/about.html): history and team, since 2001
+- [Insights](https://www.med-af-consulting.com/insights.html): PV Glossary, Regulatory Update and Quality posts
+- [Contact](https://www.med-af-consulting.com/contact.html): contactus@med-af-consulting.it
+
+## Italiano
+
+- [Home](https://www.med-af-consulting.com/it/): outsourcing farmacovigilanza
+- [Il sistema PV](https://www.med-af-consulting.com/it/sistema-pv.html)
+- [Servizi](https://www.med-af-consulting.com/it/servizi.html)
+- [Qualità e dati](https://www.med-af-consulting.com/it/qualita.html)
+- [FAQ](https://www.med-af-consulting.com/it/faq.html)
+- [Contatti](https://www.med-af-consulting.com/it/contatti.html)

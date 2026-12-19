@@ -63,6 +63,12 @@ MENU = [  # key, EN label, IT label
     ("careers", "Careers", "Lavora con noi"),
 ]
 
+# Pages outside the menu that still get a breadcrumb.
+EXTRA_LABELS = [
+    ("contact", "Contact", "Contatti"),
+    ("faq", "FAQ", "FAQ"),
+]
+
 # Old URLs (before EN moved to the root) -> new location, as small redirect pages.
 REDIRECTS = {
     "servizi.html": "it/servizi.html",
@@ -252,6 +258,19 @@ def head(c, page):
     if page.get("jsonld"):
         jsonld = ('\n  <script type="application/ld+json">'
                   + json.dumps(page["jsonld"], ensure_ascii=False) + "</script>")
+    # Breadcrumb (Home > page) on every inner content page, from the menu labels.
+    label = {k: (en, it) for k, en, it in MENU + EXTRA_LABELS}.get(c.key)
+    if c.key != "home" and label:
+        crumbs = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": c.abs("home")},
+                {"@type": "ListItem", "position": 2, "name": html.unescape(t(*label)), "item": c.abs()},
+            ],
+        }
+        jsonld += ('\n  <script type="application/ld+json">'
+                   + json.dumps(crumbs, ensure_ascii=False) + "</script>")
     return f"""<!DOCTYPE html>
 <html lang="{c.lang}">
 <head>
