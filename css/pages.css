@@ -150,7 +150,7 @@ html:has(.site-v2) { scroll-behavior: auto; }
 .hm-h1 .text-primary { white-space: nowrap; }
 .hm-h2 { font-size: clamp(1.875rem, 3.34vw, 3rem); line-height: 1.1; letter-spacing: -.028em; text-wrap: balance; }
 .hm-h3, .hm-rows h3, .hm-steps h3 { font-size: clamp(1.375rem, 1.7vw, 1.5rem); line-height: 1.25; letter-spacing: -.016em; }
-.hm-fact__n, .hm-figures strong, .hm-stats strong {
+.hm-fact__n, .hm-stats strong {
   font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.75rem, 2.64vw, 2.375rem); line-height: 1.1;
   letter-spacing: -.03em; color: var(--color-primary-dark); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
@@ -295,45 +295,8 @@ html.m-enter:not(.m-enter-done) .hm-hero[data-enter] .hm-facts { animation: hm-e
   .hm-steps { grid-template-columns: repeat(3, 1fr); column-gap: 24px; margin-top: var(--space-20); }
   .site-v2 .hm-steps p { max-width: 40ch; font-size: 1.125rem; line-height: 1.55; }
 }
-/* ── Clients: three figures on the left line, the map on the split line ──── */
-.hm-clients { margin-top: var(--space-10); }
-@media (min-width: 1024px) {
-  .hm-clients { margin-top: var(--space-16); }
-}
-.hm-figures li {
-  display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--space-4); align-items: center;
-  padding: var(--space-6) 0; border-bottom: 1px solid var(--hm-rule);
-}
-.hm-figures span { max-width: 40ch; }
-.hm-key { display: grid; gap: var(--space-1); margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-text-muted) !important; }
-.hm-map { margin: 0; }
-.hm-map svg { display: block; width: 100%; height: auto; }
-.hm-map text { text-anchor: middle; font-family: inherit; }
-@media (max-width: 1023px) {
-  .hm-map svg { max-width: 460px; }
-  .hm-clients { gap: var(--space-6); }
-}
 @media (max-width: 639px) {
-  .hm-figures li { display: block; padding: var(--space-4) 0; }
-  .hm-figures strong { display: block; margin-bottom: var(--space-1); }
   .hm-rows li { padding: var(--space-4) 0; }
-}
-/* client map drawing (colours from the palette) */
-.cm-halo { fill: var(--color-primary-light); }
-.cm-links line { stroke: #9DBED3; stroke-width: 2; stroke-dasharray: 7 6; }
-.cm-hub { fill: var(--color-primary-dark); }
-.cm-mah { fill: var(--color-primary); }
-.cm-sponsor { fill: var(--color-accent); }
-.cm-both { stroke: var(--color-accent); stroke-width: 7; }
-.cm-hub-name { fill: #fff; font-size: 26px; font-weight: 600; }
-.cm-hub-place { fill: #E3EEF5; font-size: 15px; }
-.cm-code { fill: #fff; font-size: 20px; font-weight: 600; }
-.cm-label { fill: var(--color-text); font-size: 15px; font-weight: 500; }
-.cm-dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .5em; }
-.cm-dot--mah { background: var(--color-primary); }
-.cm-dot--sponsor { background: var(--color-accent); }
-@media (max-width: 600px) {
-  .cm-label, .cm-hub-place { font-size: 19px; }
 }
 /* ── The year in figures, then the about preview as the second row ───────── */
 .hm-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-8) 12px; margin-top: var(--space-12); }

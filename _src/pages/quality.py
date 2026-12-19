@@ -29,7 +29,7 @@ def render(c):
     improve = [
         (t('We measure.', 'Misuriamo.'),
          t('Compliance indicators, such as on-time submissions, are tracked and reviewed with each client.',
-           'Gli indicatori di compliance, come la puntualità delle sottomissioni, sono monitorati e rivisti con ogni cliente.')),
+           'Gli indicatori di compliance, come la puntualità delle trasmissioni, sono monitorati e rivisti con ogni cliente.')),
         (t('We record deviations.', 'Registriamo le deviazioni.'),
          t('A late case or a process error is logged, not explained away. Major and critical deviations go into the PSMF.',
            'Un caso in ritardo o un errore di processo viene registrato, non giustificato. Le deviazioni maggiori e critiche entrano nel PSMF.')),

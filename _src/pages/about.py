@@ -13,7 +13,7 @@ def render(c):
     roles_html = c.rows([(a, b[0].upper() + b[1:]) for a, b in roles])
 
     figures = [
-        (n.team, t('specialists', 'specialisti')),
+        (n.years_active, t('years in pharmacovigilance', 'anni di farmacovigilanza')),
         (f'+{n.growth}%', t('team growth between 2024 and 2026', 'crescita del team tra 2024 e 2026')),
         (f'{n.client_years}+', t('years with our key clients', 'anni con i clienti principali')),
     ]
@@ -22,8 +22,8 @@ def render(c):
     body = c.page_header(
         t('About', 'Chi siamo'),
         t('A medical and scientific team, in pharmacovigilance since 2001', 'Un team medico-scientifico, nella farmacovigilanza dal 2001'),
-        t(f'{n.word("team", cap=True)} specialists working for marketing authorisation holders in Italy, Germany and Spain.',
-          f'{n.word("team", cap=True)} specialisti al lavoro per titolari AIC in Italia, Germania e Spagna.'),
+        t('Physicians, pharmacists, biologists, quality and IT specialists working for marketing authorisation holders and clinical trial sponsors.',
+          'Medici, farmacisti, biologi, specialisti della qualità e dell\'IT al lavoro per titolari AIC e sponsor di sperimentazioni cliniche.'),
         toc=[('history', t('Where we come from', 'Da dove veniamo')), ('team', t('The team', 'Il team'))],
     ) + f"""
 
@@ -66,7 +66,7 @@ def render(c):
 
     return {
         "title": t("Pharmacovigilance team in Italy since 2001 | MAC", "Team di farmacovigilanza in Italia dal 2001 | MAC"),
-        "desc": t(f"MAC is a medical and scientific team of {n.team} specialists working in pharmacovigilance and Medical Affairs since 2001.",
-                  f"MAC è un team medico-scientifico di {n.team} specialisti attivo nella farmacovigilanza e nel Medical Affairs dal 2001."),
+        "desc": t("MAC is a medical and scientific team working in pharmacovigilance and Medical Affairs since 2001.",
+                  "MAC è un team medico-scientifico attivo nella farmacovigilanza e nel Medical Affairs dal 2001."),
         "body": body,
     }
