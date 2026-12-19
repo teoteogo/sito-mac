@@ -133,8 +133,8 @@ def render(c):
           <span class="hm-steps__n" aria-hidden="true">01</span>
           <h3>{t('People', 'Persone')}</h3>
           <p>{t(
-              f'{n.team} specialists: physicians, pharmacists, biologists, quality and IT professionals. Structured GVP training and a defined competency path. {n.retention}% of the team has been with us for more than a year.',
-              f'{n.team} specialisti: medici, farmacisti, biologi, professionisti della qualità e dell\'IT. Formazione GVP strutturata e un percorso di competenze definito. L\'{n.retention}% del team è con noi da oltre un anno.')}</p>
+              f'Physicians, pharmacists, biologists, quality and IT professionals. Structured GVP training and a defined competency path. {n.retention}% of the team has been with us for more than a year.',
+              f'Medici, farmacisti, biologi, professionisti della qualità e dell\'IT. Formazione GVP strutturata e un percorso di competenze definito. L\'{n.retention}% del team è con noi da oltre un anno.')}</p>
         </li>
         <li>
           <span class="hm-steps__n" aria-hidden="true">02</span>
@@ -173,8 +173,8 @@ def render(c):
         </div>
         <div>
           <p class="hm-lead">{t(
-              f'MAC was founded by a physician who had led a drug safety unit in industry. Twenty-five years later, the same scientific discipline guides a team of {n.team}.',
-              f'MAC è stata fondata da un medico che aveva diretto una drug safety unit in azienda. Venticinque anni dopo, lo stesso rigore scientifico guida un team di {n.team} persone.')}</p>
+              f'MAC was founded by a physician who had led a drug safety unit in industry. Twenty-five years later, the same scientific discipline guides the whole team.',
+              f'MAC è stata fondata da un medico che aveva diretto una drug safety unit in azienda. Venticinque anni dopo, lo stesso rigore scientifico guida tutto il team.')}</p>
           <a href="{c.url('about')}" class="btn btn--outline btn--lg">{t('About us', 'Chi siamo')} {I['arrow']}</a>
         </div>
       </div>

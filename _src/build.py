@@ -103,8 +103,8 @@ ICON = {
 }
 
 WORDS = {
-    "en": {27: "twenty-seven"},
-    "it": {27: "ventisette"},
+    "en": {},
+    "it": {},
 }
 
 

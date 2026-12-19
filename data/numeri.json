@@ -1,11 +1,10 @@
 {
-  "_note": "Single source for every figure on the site (EN and IT). Read by _src/build.py. Checked against the MAC Company Presentation 2026. Client counts are deliberately not published (decision of 19 December 2026).",
+  "_note": "Single source for every figure on the site (EN and IT). Read by _src/build.py. Checked against the MAC Company Presentation 2026. Client counts and team size are deliberately not published (decision of 19 December 2026).",
   "year": 2026,
   "years_active": 25,
   "cases": 15000,
   "reports": 50,
   "signal_sessions": 100,
-  "team": 27,
   "retention": 83,
   "growth": 23,
   "psusa_months": 24,
