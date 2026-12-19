@@ -6,8 +6,8 @@ def render(c):
 
     rows = [
         (t('A qualified person, resident and operating in the EU/EEA.', 'Una persona qualificata che risiede e opera in UE/SEE.'),
-         t(f'We provide the EU-QPPV and a deputy, for marketing authorisation holders in Italy, Germany and Switzerland, and the local pharmacovigilance contact for Italy.',
-           f'Mettiamo a disposizione EU-QPPV e deputy, per titolari AIC in Italia, Germania e Svizzera, e il referente locale di farmacovigilanza per l\'Italia.')),
+         t(f'We provide the EU-QPPV and a deputy, for marketing authorisation holders, and the local pharmacovigilance contact for Italy.',
+           f'Mettiamo a disposizione EU-QPPV e deputy, per i titolari AIC, e il referente locale di farmacovigilanza per l\'Italia.')),
         (t('A PSMF that describes the system as it is.', 'Un PSMF che descrive il sistema com\'è.'),
          t('We write it, keep it current and record deviations in it.',
            'Lo redigiamo, lo teniamo aggiornato e vi registriamo le deviazioni.')),
@@ -99,8 +99,8 @@ def render(c):
                                            'Un sistema di farmacovigilanza completo, <span class="text-primary">gestito per voi</span>')}</h1>
       <div class="hm-hero__row">
         <p class="hm-lead">{t(
-            f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system.',
-            f'Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza.')}</p>
+            'We take on the entire pharmacovigilance system of the marketing authorisation holder.',
+            'Ci facciamo carico dell\'intero sistema di farmacovigilanza del titolare AIC.')}</p>
         <p class="hm-proof">{t(
             'Legal responsibility stays with the marketing authorisation holder (MAH), as the law requires. Who does what is written into the contract and the pharmacovigilance system master file (PSMF).',
             'La responsabilità legale resta del titolare AIC, come prevede la normativa. Chi fa cosa è scritto nel contratto e nel PSMF.')}</p>

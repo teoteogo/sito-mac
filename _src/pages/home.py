@@ -26,8 +26,8 @@ def render(c):
             'EU-QPPV, PSMF, validated safety database, case processing, aggregate reports and signal management: one GVP system, run from Italy by a medical and scientific team.',
             'EU-QPPV, PSMF, database di sicurezza validato, gestione dei casi, report aggregati e signal management: un unico sistema GVP, gestito dall\'Italia da un team medico-scientifico.')}</p>
         <p class="hm-proof">{t(
-            f'Today we run pharmacovigilance for {n.mah} marketing authorisation holders and {n.sponsors} clinical trial sponsors: more than {n.cases} cases a year, and no PSUSA findings in the past {n.psusa_months} months.',
-            f'Oggi gestiamo la farmacovigilanza di {n.mah} titolari AIC e {n.sponsors} sponsor di sperimentazioni: oltre {n.cases} casi l\'anno e nessun finding PSUSA negli ultimi {n.psusa_months} mesi.')}</p>
+            f'Today we run pharmacovigilance for marketing authorisation holders and clinical trial sponsors: more than {n.cases} cases a year, and no PSUSA findings in the past {n.psusa_months} months.',
+            f'Oggi gestiamo la farmacovigilanza di titolari AIC e sponsor di sperimentazioni: oltre {n.cases} casi l\'anno e nessun finding PSUSA negli ultimi {n.psusa_months} mesi.')}</p>
       </div>
       <div class="hm-actions">
         <a href="{c.url('contact')}" class="btn btn--primary btn--lg">{t('Discuss your PV system', 'Parliamo del vostro sistema PV')} {I['arrow']}</a>
@@ -36,12 +36,12 @@ def render(c):
       </div>
       <div class="hm-facts" role="group" aria-label="{t('Key figures', 'Numeri chiave')}">
         <div class="hm-fact">
-          <span class="hm-fact__n">{n.mah}</span>
-          <p>{t('marketing authorisation holders in Italy, Germany and Spain', 'titolari AIC in Italia, Germania e Spagna')}</p>
+          <span class="hm-fact__n">{n.years_active}</span>
+          <p>{t('years in pharmacovigilance', 'anni di farmacovigilanza')}</p>
         </div>
         <div class="hm-fact">
-          <span class="hm-fact__n hm-accent">{n.top10}<span class="hm-fact__of">{t(' of the 10', ' dei primi 10')}</span></span>
-          <p>{t('largest Italian pharmaceutical groups', 'gruppi farmaceutici italiani')}</p>
+          <span class="hm-fact__n hm-accent">{n.client_years}+</span>
+          <p>{t('years with our key clients', 'anni con i clienti principali')}</p>
         </div>
         <div class="hm-fact">
           <span class="hm-fact__n">{n.cases}+</span>
@@ -65,8 +65,8 @@ def render(c):
         <article class="hm-pillar hm-pillar--lead">
           <h3 class="hm-h3">{t('Pharmacovigilance', 'Farmacovigilanza')}</h3>
           <p>{t(
-              f'For {n.word("full_systems")} marketing authorisation holders we are the entire pharmacovigilance system. For others we run single modules: EU-QPPV and PSMF, case processing, literature monitoring, aggregate reports, signal management, QA PV supports.',
-              f'Per {n.word("full_systems")} titolari AIC siamo l\'intero sistema di farmacovigilanza. Per altri gestiamo singoli moduli: EU-QPPV e PSMF, gestione dei casi, monitoraggio della letteratura, report aggregati, signal management, supporto QA PV.')}</p>
+              'For some marketing authorisation holders we are the entire pharmacovigilance system. For others we run single modules: EU-QPPV and PSMF, case processing, literature monitoring, aggregate reports, signal management, QA PV supports.',
+              'Per alcuni titolari AIC siamo l\'intero sistema di farmacovigilanza. Per altri gestiamo singoli moduli: EU-QPPV e PSMF, gestione dei casi, monitoraggio della letteratura, report aggregati, signal management, supporto QA PV.')}</p>
           <a href="{c.url('pv')}" class="hm-link">{t('The PV System', 'Il sistema PV')} {I['arrow']}</a>
         </article>
 
@@ -133,8 +133,8 @@ def render(c):
           <span class="hm-steps__n" aria-hidden="true">01</span>
           <h3>{t('People', 'Persone')}</h3>
           <p>{t(
-              f'{n.team} specialists: physicians, pharmacists, biologists, quality and IT professionals. Structured GVP training, a defined competency path, and low turnover ensuring consistent client support.',
-              f'{n.team} specialisti: medici, farmacisti, biologi, professionisti della qualità e dell\'IT. Formazione GVP strutturata, un percorso di competenze definito e un basso turnover che garantisce continuità nel supporto ai clienti.')}</p>
+              'Physicians, pharmacists, biologists, quality and IT professionals. Structured GVP training, a defined competency path, and low turnover ensuring consistent client support.',
+              'Medici, farmacisti, biologi, professionisti della qualità e dell\'IT. Formazione GVP strutturata, un percorso di competenze definito e un basso turnover che garantisce continuità nel supporto ai clienti.')}</p>
         </li>
         <li>
           <span class="hm-steps__n" aria-hidden="true">02</span>
@@ -152,50 +152,6 @@ def render(c):
           <a href="{c.url('quality', 'improvement')}" class="hm-link">{t('How the system improves', 'Come il sistema migliora')} {I['arrow']}</a>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <!-- CLIENTS -->
-  <section class="hm-section hm-section--white" id="clients" aria-labelledby="clients-title">
-    <div class="wrap hm-wrap">
-      <h2 class="hm-h2" id="clients-title">{t('Who we work for', 'Per chi lavoriamo')}</h2>
-      <div class="hm-split hm-clients">
-      <div>
-        <ul class="hm-figures">
-          <li><strong>{n.mah}</strong><span>{t('marketing authorisation holders in Italy, Germany and Spain', 'titolari AIC in Italia, Germania e Spagna')}</span></li>
-          <li><strong class="hm-accent">{n.sponsors}</strong><span>{t('clinical trial sponsors in Italy and Switzerland', 'sponsor di sperimentazioni cliniche in Italia e Svizzera')}</span></li>
-          <li><strong>{n.top10}/10</strong><span>{t(f'{n.word("top10", cap=True)} of the 10 largest Italian pharmaceutical groups are our clients', f'{n.word("top10", cap=True)} dei primi 10 gruppi farmaceutici italiani sono nostri clienti')}</span></li>
-        </ul>
-        <p class="hm-key">
-          <span><i class="cm-dot cm-dot--mah"></i>{t('MAH clients', 'Titolari AIC')}</span>
-          <span><i class="cm-dot cm-dot--sponsor"></i>{t('Clinical trial sponsors', 'Sponsor di sperimentazioni')}</span>
-        </p>
-      </div>
-      <figure class="hm-map">
-        <svg viewBox="44 18 448 374" role="img" aria-labelledby="client-map-title">
-          <title id="client-map-title">{t(f'MAC, in Saronno, works for marketing authorisation holders in Italy, Germany and Spain and for clinical trial sponsors in Italy and Switzerland ({n.year}).',
-                                            f'MAC, a Saronno, lavora per titolari AIC in Italia, Germania e Spagna e per sponsor di sperimentazioni cliniche in Italia e Svizzera ({n.year}).')}</title>
-          <circle class="cm-halo" cx="300" cy="205" r="185"/>
-          <g class="cm-links">
-            <line x1="300" y1="205" x2="372" y2="62"/>
-            <line x1="300" y1="205" x2="168" y2="122"/>
-            <line x1="300" y1="205" x2="88" y2="288"/>
-            <line x1="300" y1="205" x2="412" y2="306"/>
-          </g>
-          <circle class="cm-hub" cx="300" cy="205" r="56"/>
-          <text class="cm-hub-name" x="300" y="203">MAC</text>
-          <text class="cm-hub-place" x="300" y="228">Saronno</text>
-          <circle class="cm-mah" cx="372" cy="62" r="36"/><text class="cm-code" x="372" y="71">DE</text>
-          <text class="cm-label" x="372" y="122">{t('Germany', 'Germania')}</text>
-          <circle class="cm-sponsor" cx="168" cy="122" r="36"/><text class="cm-code" x="168" y="131">CH</text>
-          <text class="cm-label" x="168" y="182">{t('Switzerland', 'Svizzera')}</text>
-          <circle class="cm-mah" cx="88" cy="288" r="36"/><text class="cm-code" x="88" y="297">ES</text>
-          <text class="cm-label" x="88" y="348">{t('Spain', 'Spagna')}</text>
-          <circle class="cm-mah cm-both" cx="412" cy="306" r="34"/><text class="cm-code" x="412" y="315">IT</text>
-          <text class="cm-label" x="412" y="368">{t('Italy', 'Italia')}</text>
-        </svg>
-      </figure>
-      </div>
     </div>
   </section>
 
@@ -217,8 +173,8 @@ def render(c):
         </div>
         <div>
           <p class="hm-lead">{t(
-              f'MAC was founded by a physician who had led a drug safety unit in industry. Twenty-five years later, the same scientific discipline guides a team of {n.team}.',
-              f'MAC è stata fondata da un medico che aveva diretto una drug safety unit in azienda. Venticinque anni dopo, lo stesso rigore scientifico guida un team di {n.team} persone.')}</p>
+              f'MAC was founded by a physician who had led a drug safety unit in industry. Twenty-five years later, the same scientific discipline guides the whole team.',
+              f'MAC è stata fondata da un medico che aveva diretto una drug safety unit in azienda. Venticinque anni dopo, lo stesso rigore scientifico guida tutto il team.')}</p>
           <a href="{c.url('about')}" class="btn btn--outline btn--lg">{t('About us', 'Chi siamo')} {I['arrow']}</a>
         </div>
       </div>
@@ -236,8 +192,8 @@ def render(c):
     return {
         "title": t("Pharmacovigilance outsourcing | Medical Affairs Consulting",
                    "Outsourcing farmacovigilanza | Medical Affairs Consulting"),
-        "desc": t(f"EU-QPPV, PSMF, case processing, aggregate reports and signal management in one GVP system. {n.mah} marketing authorisation holders, {n.cases}+ cases a year. Since 2001.",
-                  f"EU-QPPV, PSMF, gestione dei casi, report aggregati e signal management in un unico sistema GVP. {n.mah} titolari AIC, {n.cases}+ casi l'anno. Dal 2001."),
+        "desc": t(f"EU-QPPV, PSMF, case processing, aggregate reports and signal management in one GVP system. {n.cases}+ cases a year. Since 2001.",
+                  f"EU-QPPV, PSMF, gestione dei casi, report aggregati e signal management in un unico sistema GVP. {n.cases}+ casi l'anno. Dal 2001."),
         "jsonld": {
             "@context": "https://schema.org",
             "@type": "ProfessionalService",
