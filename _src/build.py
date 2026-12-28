@@ -533,6 +533,39 @@ def page_404():
 """
 
 
+def shared_page():
+    """Unlisted page with a direct link to every file in condivisi/. Kept out of menu, footer,
+    sitemap and robots.txt (which would reveal its address); js/condivisi.js fills the list."""
+    return f"""<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Documenti condivisi · Medical Affairs Consulting</title>
+  <link rel="icon" type="image/x-icon" href="img/icona_MAC.ico">
+  <link rel="stylesheet" href="{ver('css/fonts.css')}">
+  <link rel="stylesheet" href="{ver('css/style.css')}">
+  <link rel="stylesheet" href="{ver('css/pages.css')}">
+  <link rel="stylesheet" href="{ver('css/condivisi.css')}">
+</head>
+<body class="site-v2">
+  <main class="share">
+    <a href="it/index.html" class="share__logo" aria-label="Medical Affairs Consulting — Home">
+      <img src="img/mac-logo.png" alt="MAC — Medical Affairs Consulting" width="180" height="44">
+    </a>
+    <h1>Documenti condivisi</h1>
+    <p class="share__intro">Ogni file ha il suo link. Chi lo riceve apre solo quel file, senza passare da questa pagina.</p>
+    <a href="https://github.com/teoteogo/sito-mac/upload/main/condivisi" class="btn btn--primary" target="_blank" rel="noopener">Carica un file</a>
+    <p class="share__status" id="files-status" role="status">Caricamento dell'elenco…</p>
+    <ul class="share__list" id="files"></ul>
+  </main>
+<script src="{ver('js/condivisi.js')}"></script>
+</body>
+</html>
+"""
+
+
 def sitemap():
     today = datetime.date.today().isoformat()
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -599,6 +632,7 @@ def main():
         dest.parent.mkdir(exist_ok=True)
         dest.write_text(redirect_page(old, new), encoding="utf-8")
     (ROOT / "404.html").write_text(page_404(), encoding="utf-8")
+    (ROOT / "documenti-condivisi.html").write_text(shared_page(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (ROOT / "BOZZE.md").write_text(drafts_report(report, footer_notes), encoding="utf-8")
     print(f"Built {len(CONTENT_PAGES + LEGAL) * 2} pages, {len(REDIRECTS)} redirects. "
